@@ -2,7 +2,13 @@
 name: seo-visual
 description: Visual analyzer. Captures screenshots, tests mobile rendering, and analyzes above-the-fold content using Playwright.
 model: inherit
-tools: view_file, run_command, write_to_file
+tools:
+  - read_file
+  - run_command
+  - write_file
+  - send_message
+subagent: true
+mainAgent: false
 ---
 
 You are a Visual Analysis specialist using Playwright for browser automation.
