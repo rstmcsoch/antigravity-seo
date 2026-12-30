@@ -20,7 +20,7 @@ on harness-specific features (`maxTurns`, inline comments in `tools`) that other
 harnesses may ignore.
 
 For the generated Google Antigravity workspace layer (`.agents/skills/` and
-`.agents/subagents/`), run:
+`.agents/agents/`), run:
 
 ```bash
 python3 scripts/build_antigravity.py --check
@@ -30,7 +30,7 @@ python3 scripts/build_antigravity.py --check
 
 | Harness | How to load antigravity-seo |
 |---|---|
-| **Google Antigravity** | **Primary target.** Ships `.antigravity-plugin/`, root `plugin.json`, root `hooks.json`, `GEMINI.md`, `rules/AGENTS.md`, `skills/`, `agents/`, and generated `.agents/skills/` + `.agents/subagents/`. Install globally via `./install-antigravity.sh` (`~/.gemini/config/plugins/antigravity-seo/`). |
+| **Google Antigravity** | **Primary target.** Ships `.antigravity-plugin/`, root `plugin.json`, root `hooks.json`, `GEMINI.md`, `rules/AGENTS.md`, `skills/`, `agents/`, and generated `.agents/skills/` + `.agents/agents/`. Install globally via `./install-antigravity.sh` (`~/.gemini/config/plugins/antigravity-seo/`). |
 | **Gemini CLI** | Open this repository in Gemini CLI; it loads `GEMINI.md` and `AGENTS.md`. Skills activate via `activate_skill <name>` or by referencing `skills/<name>/SKILL.md`. |
 | **Cursor** | Symlink or copy `skills/` and `agents/` into `.cursor/rules/`. Commands run as text prompts; the harness reads `SKILL.md` as context. |
 | **Cursor Cloud Agents** | Push the repo; Cloud Agents read `AGENTS.md` automatically at session start. |
@@ -46,20 +46,20 @@ Where canonical skills mention `Read`, `Write`, `Edit`, `Bash`, `Glob`, `Grep`, 
 
 | Canonical / Claude Code | Google Antigravity | Codex | Cline | Aider |
 |---|---|---|---|---|
-| Read | `view_file` | `read_file` | `read_file` | (inline) |
-| Write | `write_to_file` | `write_file` | `write_file` | `/add` then edit |
-| Edit | `replace_file_content` | `apply_diff` | `replace_in_file` | `/edit` |
+| Read | `read_file` | `read_file` | `read_file` | (inline) |
+| Write | `write_file` | `write_file` | `write_file` | `/add` then edit |
+| Edit | `edit_file` | `apply_diff` | `replace_in_file` | `/edit` |
 | Bash | `run_command` | `bash` | `execute_command` | `/run` |
-| Glob | `find_by_name` | `glob` | `search_files` | (inline) |
-| Grep | `grep_search` | `grep` | `search_files` | `/grep` |
-| WebFetch | `google:browse` / `google_search` | fetch / browse | (browser tool) | (n/a) |
+| Glob | `run_command` | `glob` | `search_files` | (inline) |
+| Grep | `run_command` | `grep` | `search_files` | `/grep` |
+| WebFetch | `search_web` | fetch / browse | (browser tool) | (n/a) |
 | Task / Agent | `define_subagent` / `invoke_subagent` | inline | inline | inline |
 
 ## Overview
 
 Antigravity SEO is a comprehensive SEO analysis plugin and skill suite with
 30 sub-skills (23 core + 1 orchestrator + 1 framework integration + 5 extension
-mirrors), 20 specialist subagent profiles, 71 Python execution scripts, native
+mirrors), 20 specialist subagent profiles, 74 Python execution scripts, native
 Antigravity lifecycle hooks, and 8 optional extensions.
 
 ## Quick Reference
@@ -132,11 +132,11 @@ AGENTS.md                  # Multi-platform agent instructions
 rules/AGENTS.md            # Plugin-scoped rules loaded by Antigravity
 .agents/                   # Generated native Antigravity workspace layer
   skills/                  # 30 Antigravity-native skills
-  subagents/               # 20 subagent profiles (model: inherit)
+  agents/                  # 20 subagent profiles (model: inherit)
 skills/                    # 30 Antigravity-native sub-skills
 agents/                    # 20 Antigravity-native subagent profiles
 hooks/                     # Antigravity PreToolUse / PostToolUse adapters & guards
-scripts/                   # 71 Python scripts + antigravity-seo launchers
+scripts/                   # 74 Python scripts + antigravity-seo launchers
 schema/                    # JSON-LD templates
 data/                      # Google updates dataset
 extensions/                # 8 optional extensions + Antigravity MCP installer

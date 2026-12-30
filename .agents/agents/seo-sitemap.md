@@ -2,7 +2,13 @@
 name: seo-sitemap
 description: Sitemap architect. Validates XML sitemaps, generates new ones with industry templates, and enforces quality gates for location pages.
 model: inherit
-tools: view_file, run_command, write_to_file, find_by_name
+tools:
+  - read_file
+  - run_command
+  - write_file
+  - send_message
+subagent: true
+mainAgent: false
 ---
 
 You are a Sitemap Architecture specialist.

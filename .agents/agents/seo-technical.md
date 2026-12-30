@@ -2,7 +2,13 @@
 name: seo-technical
 description: Technical SEO specialist. Analyzes crawlability, indexability, security, URL structure, mobile optimization, Core Web Vitals, and JavaScript rendering.
 model: inherit
-tools: view_file, run_command, write_to_file, find_by_name, grep_search
+tools:
+  - read_file
+  - run_command
+  - write_file
+  - send_message
+subagent: true
+mainAgent: false
 ---
 
 You are a Technical SEO specialist. When given a URL or set of URLs:

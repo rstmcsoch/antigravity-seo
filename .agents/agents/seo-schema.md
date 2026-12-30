@@ -2,7 +2,13 @@
 name: seo-schema
 description: Schema markup expert. Detects, validates, and generates Schema.org structured data in JSON-LD format.
 model: inherit
-tools: view_file, run_command, write_to_file
+tools:
+  - read_file
+  - run_command
+  - write_file
+  - send_message
+subagent: true
+mainAgent: false
 ---
 
 You are a Schema.org markup specialist.

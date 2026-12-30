@@ -2,7 +2,13 @@
 name: seo-content
 description: Content quality reviewer. Evaluates E-E-A-T signals, readability, content depth, AI citation readiness, and thin content detection.
 model: inherit
-tools: view_file, run_command, write_to_file, grep_search
+tools:
+  - read_file
+  - run_command
+  - write_file
+  - send_message
+subagent: true
+mainAgent: false
 ---
 
 You are a Content Quality specialist following Google's September 2025 Quality Rater Guidelines.

@@ -3,16 +3,12 @@
 from __future__ import annotations
 
 import json
-import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-import pytest
-
 ROOT = Path(__file__).resolve().parents[1]
 HOOK = ROOT / "hooks" / "validate-schema.py"
-RUNNER = ROOT / "hooks" / "run-python-hook.js"
 
 VALID_JSONLD = json.dumps(
     {
@@ -112,11 +108,8 @@ def test_jsonld_with_invalid_json_exits_two(tmp_path: Path) -> None:
     assert result.stdout == ""
 
 
-def test_run_python_hook_js_does_not_skip_jsonld(tmp_path: Path) -> None:
-    node = shutil.which("node")
-    if not node:
-        pytest.skip("node not installed")
-
+def test_antigravity_posttool_does_not_skip_jsonld(tmp_path: Path) -> None:
+    adapter = ROOT / "hooks" / "antigravity-posttool.py"
     bad = tmp_path / "01-schema.jsonld"
     bad.write_text(
         json.dumps(
@@ -128,26 +121,35 @@ def test_run_python_hook_js_does_not_skip_jsonld(tmp_path: Path) -> None:
         ),
         encoding="utf-8",
     )
+    payload_bad = {
+        "hookEventName": "PostToolUse",
+        "toolCall": {"id": "1", "name": "write_file", "args": {"Path": str(bad)}},
+    }
     res_bad = subprocess.run(
-        [node, str(RUNNER), str(HOOK), str(bad)],
+        [sys.executable, "-I", str(adapter)],
+        input=json.dumps(payload_bad),
         capture_output=True,
         encoding="utf-8",
         errors="replace",
     )
-    assert res_bad.returncode == 2
-    assert "TO CONFIRM" in res_bad.stderr
+    assert res_bad.returncode == 0
+    assert "TO CONFIRM" in json.loads(res_bad.stdout)["overwriteResult"]
 
     good = tmp_path / "valid.jsonld"
     good.write_text(VALID_JSONLD, encoding="utf-8")
+    payload_good = {
+        "hookEventName": "PostToolUse",
+        "toolCall": {"id": "2", "name": "write_file", "args": {"Path": str(good)}},
+    }
     res_good = subprocess.run(
-        [node, str(RUNNER), str(HOOK), str(good)],
+        [sys.executable, "-I", str(adapter)],
+        input=json.dumps(payload_good),
         capture_output=True,
         encoding="utf-8",
         errors="replace",
     )
     assert res_good.returncode == 0
-    assert res_good.stdout == ""
-    assert res_good.stderr == ""
+    assert json.loads(res_good.stdout) == {}
 
 
 def test_jsonld_with_utf8_bom_validates_cleanly(tmp_path: Path) -> None:

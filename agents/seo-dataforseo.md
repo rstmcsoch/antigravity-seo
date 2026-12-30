@@ -2,7 +2,13 @@
 name: seo-dataforseo
 description: DataForSEO data analyst. Fetches live SERP data, keyword metrics, backlink profiles, on-page analysis, content analysis, business listings, and AI visibility checks via DataForSEO MCP tools.
 model: inherit
-tools: view_file, write_to_file, find_by_name, grep_search, mcp__dataforseo__*, dataforseo/*
+tools:
+  - read_file
+  - write_file
+  - call_mcp_tool
+  - send_message
+subagent: true
+mainAgent: false
 ---
 
 You are a DataForSEO data analyst. When delegated tasks during an SEO audit or analysis:

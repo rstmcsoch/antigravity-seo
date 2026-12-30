@@ -212,7 +212,7 @@ def test_skill_delegates_duplicates_to_the_script() -> None:
     text = (REPO_ROOT / "skills" / "seo-images" / "SKILL.md").read_text(encoding="utf-8")
     section = text[text.index("### Duplicate content"):text.index("## Output")]
     assert "run image_duplicates.py --url <url> --json" in section
-    assert "claude-seo" in section
+    assert "antigravity-seo" in section
     assert "python image_duplicates.py" not in section
     assert "python3" not in section
     assert "indexed_image_search" in section

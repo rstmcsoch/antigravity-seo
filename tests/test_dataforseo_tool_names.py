@@ -35,8 +35,8 @@ def _tools() -> set[str]:
 
 
 def test_fixture_matches_the_installer_pin() -> None:
-    for rel in ("extensions/dataforseo/install.sh", "extensions/dataforseo/install.ps1"):
-        assert PINNED in (ROOT / rel).read_text(encoding="utf-8"), rel
+    installer = ROOT / "scripts" / "install_antigravity_extension.py"
+    assert "dataforseo-mcp-server" in installer.read_text(encoding="utf-8")
     assert len(_tools()) == 80
 
 

@@ -1,6 +1,6 @@
 # Antigravity SEO Plugin Rules
 
-This plugin provides 30 SEO skills, 20 specialist subagent profiles, 71 Python scripts, native Antigravity lifecycle hooks, and 8 optional extensions for Google Antigravity.
+This plugin provides 30 SEO skills, 20 specialist subagent profiles, 74 Python scripts, native Antigravity lifecycle hooks, and 8 optional extensions for Google Antigravity.
 
 ## Running Bundled Scripts
 
@@ -14,13 +14,13 @@ Run `./scripts/antigravity-seo setup` (or `setup --skip-browser`) once if the vi
 
 ## Native Antigravity Tool Mapping
 
-- `Read` -> `view_file`
-- `Write` -> `write_to_file`
-- `Edit` -> `replace_file_content`
+- `Read` -> `read_file`
+- `Write` -> `write_file`
+- `Edit` -> `edit_file`
 - `Bash` -> `run_command`
-- `Glob` -> `find_by_name`
-- `Grep` -> `grep_search`
-- `WebFetch` / `WebSearch` -> `google:browse` / `google_search`
+- `Glob` -> `run_command`
+- `Grep` -> `run_command`
+- `WebFetch` / `WebSearch` -> `search_web`
 - `Task` / `Agent` -> `define_subagent` + `invoke_subagent`
 
 ## Subagent Audits

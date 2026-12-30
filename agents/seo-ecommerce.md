@@ -5,7 +5,13 @@ description: >
   Amazon marketplace visibility, identifies pricing gaps, and recommends product
   page optimizations. Spawned when e-commerce site detected during audits.
 model: inherit
-tools: view_file, run_command, write_to_file, find_by_name, grep_search
+tools:
+  - read_file
+  - run_command
+  - write_file
+  - send_message
+subagent: true
+mainAgent: false
 ---
 
 <!-- Original concept: Matej Marjanovic -- E-commerce DataForSEO Expansion (Pro Hub Challenge) -->

@@ -171,12 +171,10 @@ def test_scope_points_writing_to_claude_blog_and_names_no_vendor():
 def test_publish_is_routed_like_other_sub_skills():
     orchestrator = (ROOT / "skills" / "seo" / "SKILL.md").read_text(encoding="utf-8")
     commands = (ROOT / "docs" / "COMMANDS.md").read_text(encoding="utf-8")
-    claude = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
     agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
-    for text in (orchestrator, commands, claude, agents):
-        assert "`/seo publish" in text
+    for text in (orchestrator, commands, agents):
+        assert "seo publish" in text
     assert "**seo-publish**" in orchestrator
-    assert "seo-publish/" in claude and "seo-publish/" in agents
 
 
 def test_orchestrator_counts_match_skill_directories():

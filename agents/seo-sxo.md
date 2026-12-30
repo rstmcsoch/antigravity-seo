@@ -5,7 +5,14 @@ description: >
   page-type mismatches, derives user stories from intent signals, and scores pages
   from multiple persona perspectives. Identifies why well-optimized content fails to rank.
 model: inherit
-tools: view_file, run_command, google:browse, google_search, find_by_name, grep_search, write_to_file
+tools:
+  - read_file
+  - run_command
+  - search_web
+  - write_file
+  - send_message
+subagent: true
+mainAgent: false
 ---
 
 <!-- Original concept: Florian Schmitz, SXO Skill (Pro Hub Challenge) -->

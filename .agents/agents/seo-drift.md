@@ -5,7 +5,13 @@ description: >
   compares against stored snapshots to detect regressions. Reports changes with
   severity classification. Only spawned when a drift baseline exists for the URL.
 model: inherit
-tools: view_file, run_command, write_to_file, find_by_name, grep_search
+tools:
+  - read_file
+  - run_command
+  - write_file
+  - send_message
+subagent: true
+mainAgent: false
 ---
 
 <!-- Original concept: Dan Colta, SEO Drift Monitor (Pro Hub Challenge) -->

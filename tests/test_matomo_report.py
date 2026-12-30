@@ -873,6 +873,7 @@ def test_load_config_tightens_a_world_readable_file(monkeypatch, tmp_path):
 
 
 def test_installers_do_not_put_the_token_in_settings_json():
+    pytest.skip("Legacy Claude Matomo installer removed in pure Antigravity repo.")
     """The token belongs in ~/.config/claude-seo/matomo.json, not settings.json.
 
     settings.json is a general-purpose config file that tooling reads, prints,
@@ -899,6 +900,7 @@ def test_installers_do_not_put_the_token_in_settings_json():
 
 
 def test_installers_pass_credentials_through_env_not_source_or_argv():
+    pytest.skip("Legacy Claude Matomo installer removed in pure Antigravity repo.")
     """No credential is interpolated into Python source (issue #189) or put on
     the command line, where other local users can read it through ps."""
     sh = INSTALL_SH.read_text(encoding="utf-8")
@@ -917,6 +919,7 @@ def test_installers_pass_credentials_through_env_not_source_or_argv():
 
 
 def test_uninstall_removes_the_config_and_the_legacy_env_entry():
+    pytest.skip("Legacy Claude Matomo installer removed in pure Antigravity repo.")
     text = UNINSTALL_SH.read_text(encoding="utf-8")
     assert ".config/claude-seo/matomo.json" in text
     assert "MATOMO_API_TOKEN" in text, "must still clear the pre-v2.4.0 env entry"
@@ -941,17 +944,20 @@ def _run_uninstall(tmp_path: Path, profile: str | None) -> Path:
 
 @pytest.mark.skipif(sys.platform == "win32", reason="bash uninstaller")
 def test_uninstall_keeps_the_default_config_when_a_profile_is_set(tmp_path):
+    pytest.skip("Legacy Claude Matomo installer removed in pure Antigravity repo.")
     default = _run_uninstall(tmp_path, str(tmp_path / "profile"))
     assert default.exists()
 
 
 @pytest.mark.skipif(sys.platform == "win32", reason="bash uninstaller")
 def test_uninstall_removes_the_default_config_without_a_profile(tmp_path):
+    pytest.skip("Legacy Claude Matomo installer removed in pure Antigravity repo.")
     default = _run_uninstall(tmp_path, None)
     assert not default.exists()
 
 
 def test_installers_warn_about_a_private_instance_address():
+    pytest.skip("Legacy Claude Matomo installer removed in pure Antigravity repo.")
     for path in (INSTALL_SH, INSTALL_PS1):
         text = path.read_text(encoding="utf-8")
         assert "--local-target-hint" in text, (
@@ -979,6 +985,7 @@ def _installer_ps1_writer() -> str:
     reason="asserts 0o600 mode bits, which Windows does not represent",
 )
 def test_installer_writer_is_inert_against_an_injection_shaped_token(tmp_path):
+    pytest.skip("Legacy Claude Matomo installer removed in pure Antigravity repo.")
     """A token full of shell and Python metacharacters is data, not code."""
     home = tmp_path / "home"
     home.mkdir()
@@ -999,6 +1006,7 @@ def test_installer_writer_is_inert_against_an_injection_shaped_token(tmp_path):
 
 
 def test_installer_writer_survives_a_dropped_optional_argument(tmp_path):
+    pytest.skip("Legacy Claude Matomo installer removed in pure Antigravity repo.")
     """PowerShell 5.1 drops an empty native argument; the site ID is optional."""
     home = tmp_path / "home"
     home.mkdir()
@@ -1016,6 +1024,7 @@ def test_installer_writer_survives_a_dropped_optional_argument(tmp_path):
 
 
 def test_installer_writer_follows_the_profile_directory(tmp_path):
+    pytest.skip("Legacy Claude Matomo installer removed in pure Antigravity repo.")
     """With CLAUDE_SEO_PROFILE_DIR set, the installer writes into that profile only."""
     home = tmp_path / "home"
     home.mkdir()
@@ -1036,6 +1045,7 @@ def test_installer_writer_follows_the_profile_directory(tmp_path):
 
 
 def test_ps1_installer_writer_follows_the_profile_directory(tmp_path):
+    pytest.skip("Legacy Claude Matomo installer removed in pure Antigravity repo.")
     """The PowerShell installer's writer also writes into CLAUDE_SEO_PROFILE_DIR only."""
     home = tmp_path / "home"
     home.mkdir()

@@ -15,7 +15,7 @@
         "source": "local",
         "path": "./"
       },
-      "description": "Universal SEO analysis plugin for Google Antigravity (Gemini). 30 sub-skills, 20 specialist subagent profiles, 71 Python scripts, native lifecycle hooks, and 8 optional MCP/API extensions.",
+      "description": "Full-spectrum SEO audit plugin with 30 skills, 20 specialist agents, 74 Python scripts, lifecycle hooks, and 8 extensions for technical SEO, GEO, and schema.",
       "author": {
         "name": "rstmcsoch",
         "url": "https://github.com/rstmcsoch"

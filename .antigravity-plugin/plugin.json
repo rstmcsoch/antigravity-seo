@@ -1,17 +1,15 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "antigravity-seo",
   "displayName": "Antigravity SEO",
   "version": "3.0.1",
-  "description": "Universal SEO analysis plugin for Google Antigravity (Gemini). 30 sub-skills, 20 specialist subagent profiles, 71 Python scripts, native lifecycle hooks, and 8 optional MCP/API extensions covering technical SEO, Core Web Vitals, E-E-A-T, schema markup, GEO/AEO, agent readiness, local SEO, e-commerce, international SEO, backlinks, and Google APIs.",
+  "description": "Full-spectrum SEO audit plugin with 30 skills, 20 specialist agents, 74 Python scripts, lifecycle hooks, and 8 extensions for technical SEO, GEO, and schema.",
   "author": {
     "name": "rstmcsoch",
     "url": "https://github.com/rstmcsoch"
   },
   "homepage": "https://github.com/rstmcsoch/antigravity-seo",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/rstmcsoch/antigravity-seo"
-  },
+  "repository": "https://github.com/rstmcsoch/antigravity-seo",
   "license": "MIT",
   "logo": "assets/plugin-logo.png",
   "keywords": [
@@ -49,8 +47,6 @@
   "suggestedPrompts": [
     "Run a full SEO audit of https://example.com using Antigravity SEO",
     "Check technical SEO, security headers, and Core Web Vitals for https://example.com",
-    "Analyze AI search (GEO) and agent readiness for https://example.com",
-    "Validate and generate Schema.org JSON-LD markup for my landing page",
-    "Set up the Antigravity SEO Python runtime and check its status with doctor"
+    "Analyze AI search (GEO), Schema.org markup, and agent readiness for https://example.com"
   ]
 }

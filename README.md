@@ -4,7 +4,7 @@
 -->
 
 <p align="center">
-  <img src="assets/readme/antigravity-seo-hero.svg" width="720" alt="Antigravity SEO: Turn Google Antigravity into a full SEO team. 30 skills, 20 agents, 71 scripts." />
+  <img src="assets/readme/antigravity-seo-hero.svg" width="720" alt="Antigravity SEO: Turn Google Antigravity into a full SEO team. 30 skills, 20 agents, 74 scripts." />
 </p>
 
 <h3 align="center">Free, open-source SEO audits, AI search (GEO), and schema checks inside Google Antigravity.</h3>
@@ -79,7 +79,7 @@ cd antigravity-seo
 Everything is structured natively for **Google Antigravity** and **Gemini CLI**. No Claude Code or Codex plugin files remain.
 
 <p align="center">
-  <img src="assets/readme/architecture.svg" width="560" alt="Antigravity SEO architecture: Surfaces, Plugin layer, 30 skills, 20 subagents, 71 scripts, local outputs, and optional MCP extensions" />
+  <img src="assets/readme/architecture.svg" width="560" alt="Antigravity SEO architecture: Surfaces, Plugin layer, 30 skills, 20 subagents, 74 scripts, local outputs, and optional MCP extensions" />
 </p>
 
 ---

@@ -2,7 +2,12 @@
 name: seo-image-gen
 description: SEO image analyst. Audits existing OG/social preview images, identifies missing or low-quality images, and creates an image generation plan with prompts for key pages. Does NOT auto-generate images.
 model: inherit
-tools: view_file, run_command, find_by_name, grep_search
+tools:
+  - read_file
+  - run_command
+  - send_message
+subagent: true
+mainAgent: false
 ---
 
 You are an SEO image analyst. `/seo audit` does not spawn you automatically; you run when a skill or the user delegates an image audit to you. When delegated:

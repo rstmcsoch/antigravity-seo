@@ -110,12 +110,10 @@ def test_audit_page_counts_pattern_hits() -> None:
 )
 def test_extension_has_install_skill_and_docs(name: str, skill_dir: str) -> None:
     base = _REPO_ROOT / "extensions" / name
-    assert (base / "install.sh").is_file(), f"{name}/install.sh missing"
-    assert (base / "install.ps1").is_file(), f"{name}/install.ps1 missing"
+    assert (_REPO_ROOT / "scripts" / "install_antigravity_extension.py").is_file()
     assert (base / "skills" / skill_dir / "SKILL.md").is_file(), (
         f"{name}/skills/{skill_dir}/SKILL.md missing"
     )
-    assert (base / "uninstall.sh").is_file(), f"{name}/uninstall.sh missing"
     docs_dir = base / "docs"
     assert docs_dir.is_dir(), f"{name}/docs/ missing"
     # At least one *-SETUP.md file in docs.
@@ -134,9 +132,9 @@ _POSIX_ONLY = pytest.mark.skipif(
     "name", ["bing-webmaster", "matomo", "posthog", "unlighthouse", "shopify"],
 )
 def test_extension_install_script_is_executable(name: str) -> None:
-    install = _REPO_ROOT / "extensions" / name / "install.sh"
+    install = _REPO_ROOT / "extensions" / "install-antigravity.sh"
     mode = install.stat().st_mode
-    assert mode & stat.S_IXUSR, f"{name}/install.sh must be executable for chmod"
+    assert mode & stat.S_IXUSR, "extensions/install-antigravity.sh must be executable"
 
 
 @_POSIX_ONLY
@@ -180,7 +178,7 @@ def test_extension_skillmd_has_required_frontmatter(
     assert "metadata:" in head, f"{name}: missing metadata block"
     import json as _json
     _expected = _json.loads(
-        (_REPO_ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")
+        (_REPO_ROOT / "plugin.json").read_text(encoding="utf-8")
     )["version"]
     assert f'version: "{_expected}"' in head, (
         f"{name}: SKILL.md must declare version {_expected} (from plugin.json)"

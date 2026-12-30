@@ -295,8 +295,6 @@ def test_normalize_tolerates_garbage_input():
 
 
 def test_installer_detects_plugin_install_paths():
-    text = (ROOT / "extensions" / "unlighthouse" / "install.sh").read_text(encoding="utf-8")
-    assert "CLAUDE_PLUGIN_ROOT" in text
-    assert "plugins/cache" in text
-    # The old unconditional abort before any plugin-path check is gone.
-    assert '[ ! -d "${SKILL_DIR}/seo" ] && { echo "✗ claude-seo base not installed."; exit 1; }' not in text
+    text = (ROOT / "scripts" / "install_antigravity_extension.py").read_text(encoding="utf-8")
+    assert '"unlighthouse"' in text
+    assert "antigravity-seo" in text

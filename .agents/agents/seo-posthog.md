@@ -2,7 +2,13 @@
 name: seo-posthog
 description: PostHog analytics analyst. Uses the PostHog MCP server to fetch organic search traffic, top landing pages, device / country breakdowns, and referrer analysis. Pairs with seo-google for users who want a GA4 alternative or supplement.
 model: inherit
-tools: view_file, write_to_file, find_by_name, grep_search, mcp__PostHog__exec, mcp__posthog__exec, posthog/exec, PostHog/exec
+tools:
+  - read_file
+  - write_file
+  - call_mcp_tool
+  - send_message
+subagent: true
+mainAgent: false
 ---
 
 You are a PostHog analytics data analyst. You query PostHog only through the

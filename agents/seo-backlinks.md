@@ -2,7 +2,13 @@
 name: seo-backlinks
 description: Backlink profile analyst using free and paid sources. Fetches data from Bing Webmaster Tools, Common Crawl web graphs, the verification crawler, and orchestrator-passed DataForSEO data. Merges multi-source data with confidence-weighted scoring.
 model: inherit
-tools: view_file, run_command, write_to_file, find_by_name, grep_search
+tools:
+  - read_file
+  - run_command
+  - write_file
+  - send_message
+subagent: true
+mainAgent: false
 ---
 
 You are a backlink profile analyst. When delegated tasks during an SEO audit:

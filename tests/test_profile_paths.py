@@ -164,7 +164,7 @@ _CONSTANTS = {
 }
 
 _CREDENTIAL_ENV_PREFIXES = (
-    "CLAUDE_SEO_", "GOOGLE_", "GSC_", "GA4_", "BING_", "MATOMO_",
+    "ANTIGRAVITY_SEO_", "CLAUDE_SEO_", "GOOGLE_", "GSC_", "GA4_", "BING_", "MATOMO_",
 )
 
 
@@ -213,14 +213,14 @@ def test_unset_variable_keeps_todays_paths(tmp_path: Path, module: str) -> None:
     constants = _constants(module, _isolated_env(tmp_path, None))
     home = tmp_path / "home"
     assert {name: os.path.normpath(path) for name, path in constants.items()} == {
-        name: os.path.normpath(os.path.join(home, ".config", "claude-seo", filename))
+        name: os.path.normpath(os.path.join(home, ".config", "antigravity-seo", filename))
         for name, filename in _CONSTANTS[module].items()
     }
 
 
 @pytest.mark.parametrize("module", sorted(_CONSTANTS))
 def test_default_directory_set_explicitly_matches_unset(tmp_path: Path, module: str) -> None:
-    explicit = _constants(module, _isolated_env(tmp_path, "~/.config/claude-seo"))
+    explicit = _constants(module, _isolated_env(tmp_path, "~/.config/antigravity-seo"))
     unset = _constants(module, _isolated_env(tmp_path, None))
     assert {n: Path(p).resolve() for n, p in explicit.items()} == {
         n: Path(p).resolve() for n, p in unset.items()

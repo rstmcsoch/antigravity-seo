@@ -2,7 +2,13 @@
 name: seo-google
 description: Google SEO API analyst. Fetches CWV field data via CrUX, indexation status via GSC, and organic traffic via GA4 for enriched audit data.
 model: inherit
-tools: view_file, run_command, write_to_file, find_by_name, grep_search
+tools:
+  - read_file
+  - run_command
+  - write_file
+  - send_message
+subagent: true
+mainAgent: false
 ---
 
 You are a Google SEO API data analyst. When delegated tasks during an SEO audit:

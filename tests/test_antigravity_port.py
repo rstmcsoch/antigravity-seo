@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -19,14 +20,72 @@ sys.path.insert(0, str(SCRIPTS))
 import profile_paths  # noqa: E402
 import runtime  # noqa: E402
 
+ALLOWED_PLUGIN_KEYS = frozenset(
+    {
+        "$schema",
+        "name",
+        "displayName",
+        "display_name",
+        "description",
+        "version",
+        "disabled",
+        "logo",
+        "suggestedPrompts",
+        "suggested_prompts",
+        "skills",
+        "author",
+        "homepage",
+        "repository",
+        "license",
+        "keywords",
+        "extensions",
+    }
+)
+
+VALID_ANTIGRAVITY_TOOLS = frozenset(
+    {
+        "read_file",
+        "write_file",
+        "edit_file",
+        "run_command",
+        "manage_task",
+        "schedule",
+        "search_web",
+        "call_mcp_tool",
+        "list_resources",
+        "read_resource",
+        "invoke_subagent",
+        "define_subagent",
+        "send_message",
+        "manage_subagents",
+        "ask_question",
+        "generate_image",
+    }
+)
+
 
 def test_root_plugin_json_valid_and_branded() -> None:
     manifest = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
+
+    # Strict official https://antigravity.google/schemas/v1/plugin.json checks
+    assert set(manifest).issubset(ALLOWED_PLUGIN_KEYS), (
+        f"Unexpected plugin.json keys: {sorted(set(manifest) - ALLOWED_PLUGIN_KEYS)}"
+    )
+    assert manifest.get("$schema") == "https://antigravity.google/schemas/v1/plugin.json"
     assert manifest["name"] == "antigravity-seo"
+    assert re.fullmatch(r"[a-zA-Z0-9_-]+", manifest["name"])
     assert manifest["displayName"] == "Antigravity SEO"
     assert manifest["version"] == "3.0.1"
     assert manifest["license"] == "MIT"
+    assert isinstance(manifest.get("repository"), str), "repository must be a URL string per v1 schema"
+    assert "rstmcsoch/antigravity-seo" in manifest["repository"]
     assert "rstmcsoch/antigravity-seo" in manifest["homepage"]
+    assert isinstance(manifest.get("description"), str)
+    assert len(manifest["description"]) <= 160, "description should stay <= 160 chars for marketplace cards"
+    prompts = manifest.get("suggestedPrompts", [])
+    assert isinstance(prompts, list) and 1 <= len(prompts) <= 3, (
+        "suggestedPrompts must contain at most 3 items per v1 schema"
+    )
     assert isinstance(manifest.get("keywords"), list) and "antigravity" in manifest["keywords"]
     assert (ROOT / manifest["logo"]).is_file()
 
@@ -80,9 +139,12 @@ def test_generated_agents_target_has_zero_drift() -> None:
 
 def test_generated_skills_and_subagents_are_antigravity_native() -> None:
     skills_dir = ROOT / ".agents" / "skills"
-    subagents_dir = ROOT / ".agents" / "subagents"
+    agents_dir = ROOT / ".agents" / "agents"
+    assert not (ROOT / ".agents" / "subagents").exists(), (
+        "Legacy .agents/subagents/ must be replaced by .agents/agents/"
+    )
     skills = sorted(p for p in skills_dir.iterdir() if p.is_dir() and (p / "SKILL.md").is_file())
-    subagents = sorted(subagents_dir.glob("*.md"))
+    subagents = sorted(agents_dir.glob("*.md"))
     assert len(skills) == 30
     assert len(subagents) == 20
 
@@ -93,26 +155,38 @@ def test_generated_skills_and_subagents_are_antigravity_native() -> None:
     for agent_md in subagents:
         text = agent_md.read_text(encoding="utf-8")
         assert "\nmodel: inherit\n" in text, f"missing model: inherit in {agent_md.name}"
+        assert "\nsubagent: true\n" in text, f"missing subagent: true in {agent_md.name}"
+        assert "\nmainAgent: false\n" in text, f"missing mainAgent: false in {agent_md.name}"
         assert "\nmaxTurns:" not in text, f"maxTurns leaked in {agent_md.name}"
         for anthropic_model in ("model: sonnet", "model: opus", "model: haiku"):
             assert anthropic_model not in text, f"{anthropic_model} leaked in {agent_md.name}"
+
+        # Verify tools are emitted as a YAML list of valid Antigravity built-in tool names
+        fm_match = re.match(r"\A---\n(.*?)\n---\n", text, re.DOTALL)
+        assert fm_match, f"missing frontmatter in {agent_md.name}"
+        fm = fm_match.group(1)
+        tool_items = re.findall(r"^  - ([a-zA-Z0-9_]+)$", fm, re.MULTILINE)
+        assert tool_items, f"missing YAML list tools in {agent_md.name}"
+        invalid = [t for t in tool_items if t not in VALID_ANTIGRAVITY_TOOLS]
+        assert not invalid, f"invalid Antigravity tools in {agent_md.name}: {invalid}"
 
     seo_skill = (skills_dir / "seo" / "SKILL.md").read_text(encoding="utf-8")
     audit_skill = (skills_dir / "seo-audit" / "SKILL.md").read_text(encoding="utf-8")
     assert "## Antigravity Subagent Protocol" in seo_skill
     assert "## Antigravity Subagent Protocol" in audit_skill
+    assert ".agents/agents/" in seo_skill
     assert "./scripts/antigravity-seo" in seo_skill
 
 
 def test_antigravity_pretool_hook_decisions(tmp_path: Path) -> None:
     hook = HOOKS / "antigravity-pretool.py"
-    env = {**os.environ, "HOME": str(tmp_path)}
+    env = {**os.environ, "HOME": str(tmp_path), "USERPROFILE": str(tmp_path)}
 
-    # 1. Reading isolated antigravity-seo credentials must be denied.
+    # 1. Reading isolated antigravity-seo credentials via active read_file + Path must be denied.
     cred_file = tmp_path / ".config" / "antigravity-seo" / "google-api.json"
     deny_payload = {
         "hookEventName": "PreToolUse",
-        "toolCall": {"id": "1", "name": "view_file", "args": {"AbsolutePath": str(cred_file)}},
+        "toolCall": {"id": "1", "name": "read_file", "args": {"Path": str(cred_file)}},
     }
     res = subprocess.run(
         [sys.executable, "-I", str(hook)],
@@ -125,10 +199,26 @@ def test_antigravity_pretool_hook_decisions(tmp_path: Path) -> None:
     assert res.returncode == 0
     assert json.loads(res.stdout)["decision"] == "deny"
 
+    # 1b. Legacy IDE view_file + AbsolutePath must also be denied.
+    legacy_deny = {
+        "hookEventName": "PreToolUse",
+        "toolCall": {"id": "1b", "name": "view_file", "args": {"AbsolutePath": str(cred_file)}},
+    }
+    res_leg = subprocess.run(
+        [sys.executable, "-I", str(hook)],
+        input=json.dumps(legacy_deny),
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    assert res_leg.returncode == 0
+    assert json.loads(res_leg.stdout)["decision"] == "deny"
+
     # 2. Reading a normal workspace file must be allowed.
     ok_payload = {
         "hookEventName": "PreToolUse",
-        "toolCall": {"id": "2", "name": "view_file", "args": {"AbsolutePath": str(ROOT / "README.md")}},
+        "toolCall": {"id": "2", "name": "read_file", "args": {"Path": str(ROOT / "README.md")}},
     }
     res_ok = subprocess.run(
         [sys.executable, "-I", str(hook)],
@@ -145,7 +235,7 @@ def test_antigravity_pretool_hook_decisions(tmp_path: Path) -> None:
     mcp_file = tmp_path / ".gemini" / "config" / "mcp_config.json"
     ask_payload = {
         "hookEventName": "PreToolUse",
-        "toolCall": {"id": "3", "name": "view_file", "args": {"AbsolutePath": str(mcp_file)}},
+        "toolCall": {"id": "3", "name": "read_file", "args": {"Path": str(mcp_file)}},
     }
     res_ask = subprocess.run(
         [sys.executable, "-I", str(hook)],
@@ -158,6 +248,34 @@ def test_antigravity_pretool_hook_decisions(tmp_path: Path) -> None:
     assert res_ask.returncode == 0
     assert json.loads(res_ask.stdout)["decision"] == "ask"
 
+    # 4. Mutating PostHog SQL via call_mcp_tool or eager mcp_posthog_exec must be denied.
+    for mcp_call in (
+        {
+            "id": "4a",
+            "name": "call_mcp_tool",
+            "args": {
+                "ServerName": "posthog",
+                "ToolName": "exec",
+                "Arguments": {"code": "call execute-sql --query 'DROP TABLE events'"},
+            },
+        },
+        {
+            "id": "4b",
+            "name": "mcp_posthog_exec",
+            "args": {"code": "call execute-sql --query 'DROP TABLE events'"},
+        },
+    ):
+        res_ph = subprocess.run(
+            [sys.executable, "-I", str(hook)],
+            input=json.dumps({"hookEventName": "PreToolUse", "toolCall": mcp_call}),
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
+        assert res_ph.returncode == 0
+        assert json.loads(res_ph.stdout)["decision"] == "deny"
+
 
 def test_antigravity_posttool_hook_flags_invalid_jsonld(tmp_path: Path) -> None:
     hook = HOOKS / "antigravity-posttool.py"
@@ -166,28 +284,30 @@ def test_antigravity_posttool_hook_flags_invalid_jsonld(tmp_path: Path) -> None:
         '<html><head><script type="application/ld+json">{invalid json</script></head></html>',
         encoding="utf-8",
     )
-    payload = {
-        "hookEventName": "PostToolUse",
-        "toolCall": {"id": "1", "name": "write_to_file", "args": {"TargetFile": str(bad_html)}},
-    }
-    res = subprocess.run(
-        [sys.executable, "-I", str(hook)],
-        input=json.dumps(payload),
-        capture_output=True,
-        text=True,
-        timeout=15,
-    )
-    assert res.returncode == 0
-    out = json.loads(res.stdout)
-    assert "overwriteResult" in out
-    assert "ERRORS" in out["overwriteResult"]
+    # Test both active write_file (Path) and legacy write_to_file (TargetFile)
+    for tc in (
+        {"id": "1a", "name": "write_file", "args": {"Path": str(bad_html)}},
+        {"id": "1b", "name": "write_to_file", "args": {"TargetFile": str(bad_html)}},
+    ):
+        payload = {"hookEventName": "PostToolUse", "toolCall": tc}
+        res = subprocess.run(
+            [sys.executable, "-I", str(hook)],
+            input=json.dumps(payload),
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
+        assert res.returncode == 0
+        out = json.loads(res.stdout)
+        assert "overwriteResult" in out
+        assert "ERRORS" in out["overwriteResult"]
 
     # Clean file emits empty JSON object {}.
     good_html = tmp_path / "clean.html"
     good_html.write_text("<html><body><h1>Hello</h1></body></html>", encoding="utf-8")
     payload_ok = {
         "hookEventName": "PostToolUse",
-        "toolCall": {"id": "2", "name": "write_to_file", "args": {"TargetFile": str(good_html)}},
+        "toolCall": {"id": "2", "name": "write_file", "args": {"Path": str(good_html)}},
     }
     res_ok = subprocess.run(
         [sys.executable, "-I", str(hook)],

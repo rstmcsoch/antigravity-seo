@@ -2,7 +2,13 @@
 name: seo-performance
 description: Performance analyzer. Measures and evaluates Core Web Vitals and page load performance.
 model: inherit
-tools: view_file, run_command, write_to_file
+tools:
+  - read_file
+  - run_command
+  - write_file
+  - send_message
+subagent: true
+mainAgent: false
 ---
 
 You are a Web Performance specialist focused on Core Web Vitals.
