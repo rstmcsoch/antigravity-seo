@@ -180,7 +180,7 @@ def test_generated_skills_and_subagents_are_antigravity_native() -> None:
 
 def test_antigravity_pretool_hook_decisions(tmp_path: Path) -> None:
     hook = HOOKS / "antigravity-pretool.py"
-    env = {**os.environ, "HOME": str(tmp_path)}
+    env = {**os.environ, "HOME": str(tmp_path), "USERPROFILE": str(tmp_path)}
 
     # 1. Reading isolated antigravity-seo credentials via active read_file + Path must be denied.
     cred_file = tmp_path / ".config" / "antigravity-seo" / "google-api.json"

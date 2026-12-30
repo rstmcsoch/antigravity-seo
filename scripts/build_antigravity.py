@@ -425,6 +425,13 @@ def _build_plugin_dist(dist_root: Path, mode: str = "installed") -> tuple[int, i
     return skills_count, agents_count
 
 
+def _read_comparable_bytes(path: Path) -> bytes:
+    raw = path.read_bytes()
+    if path.suffix.lower() in TEXT_SUFFIXES or path.name == MARKER:
+        return raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return raw
+
+
 def _compare_dirs(expected: Path, actual: Path) -> list[str]:
     diffs: list[str] = []
     exp_files = {
@@ -447,7 +454,7 @@ def _compare_dirs(expected: Path, actual: Path) -> list[str]:
     for rel in sorted(set(act_files) - set(exp_files)):
         diffs.append(f"extra:   {rel.as_posix()}")
     for rel in sorted(set(exp_files) & set(act_files)):
-        if exp_files[rel].read_bytes() != act_files[rel].read_bytes():
+        if _read_comparable_bytes(exp_files[rel]) != _read_comparable_bytes(act_files[rel]):
             diffs.append(f"changed: {rel.as_posix()}")
     return diffs
 
@@ -465,9 +472,9 @@ def _check_workspace_target(target_root: Path, mode: str = "workspace") -> int:
                 diffs.append(f"{sub}/{line}")
         if (target_root / "subagents").exists():
             diffs.append("extra:   subagents/ (legacy directory; replaced by agents/)")
-        marker_exp = (stage / MARKER).read_bytes()
+        marker_exp = _read_comparable_bytes(stage / MARKER)
         marker_act_path = target_root / MARKER
-        if not marker_act_path.is_file() or marker_act_path.read_bytes() != marker_exp:
+        if not marker_act_path.is_file() or _read_comparable_bytes(marker_act_path) != marker_exp:
             diffs.append(f"changed: {MARKER}")
 
         if diffs:

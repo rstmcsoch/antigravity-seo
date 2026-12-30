@@ -128,10 +128,11 @@ def _check_antigravity_store(raw_name: str, tool_input: dict[str, Any]) -> tuple
 
     for raw_val in candidates:
         expanded = os.path.expanduser(raw_val)
-        resolved = os.path.realpath(expanded)
+        resolved = os.path.normcase(os.path.realpath(expanded))
         for base in env_dirs:
+            norm_base = os.path.normcase(base)
             try:
-                if os.path.commonpath([resolved, base]) == base:
+                if os.path.commonpath([resolved, norm_base]) == norm_base:
                     return (
                         "deny",
                         f"Direct {raw_name} access to '{raw_val}' targets the isolated "
@@ -146,7 +147,7 @@ def _check_antigravity_store(raw_name: str, tool_input: dict[str, Any]) -> tuple
                 f"Direct {raw_name} access to '{raw_val}' targets the isolated "
                 "antigravity-seo credential store. Use the bundled auth scripts instead.",
             )
-        if resolved == os.path.realpath(shared_mcp):
+        if resolved == os.path.normcase(os.path.realpath(shared_mcp)):
             return (
                 "ask",
                 f"Direct {raw_name} access to '{raw_val}' targets ~/.gemini/config/mcp_config.json, "
