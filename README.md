@@ -1,10 +1,10 @@
 <!--
   Antigravity SEO: free, open-source SEO audit plugin built natively for Google Antigravity and Gemini.
-  30 sub-skills, 20 subagent profiles, 71 Python scripts, native hooks, and 8 optional extensions. MIT licensed.
+  30 sub-skills, 20 subagent profiles, 74 Python scripts, native hooks, and 8 optional extensions. MIT licensed.
 -->
 
 <p align="center">
-  <img src="assets/readme/antigravity-seo-hero.svg" width="100%" alt="Antigravity SEO: Turn Google Antigravity into a full SEO team. 30 skills, 20 agents, 71 scripts." />
+  <img src="assets/readme/antigravity-seo-hero.svg" width="100%" alt="Antigravity SEO: Turn Google Antigravity into a full SEO team. 30 skills, 20 agents, 74 scripts." />
 </p>
 
 <h3 align="center">Free, open-source SEO audits, AI search (GEO), and schema checks inside Google Antigravity.</h3>
@@ -101,7 +101,7 @@ Check that everything is healthy anytime:
 </p>
 
 1. **Fetch once, reuse everywhere.** Pages are fetched through SSRF-safe Python scripts (`url_safety.py`), automatically switching to headless Chromium for React, Next.js, or Vue SPAs.
-2. **Parallel specialists.** Independent agents from `.agents/subagents/` run together with `model: inherit`, so they automatically use whichever Gemini/Antigravity model you pick.
+2. **Parallel specialists.** Independent agents from `.agents/agents/` run together with `model: inherit`, so they automatically use whichever Gemini/Antigravity model you pick.
 3. **Evidence first.** Findings are merged into a scored report and prioritized action plan, with optional HTML, PDF, and XLSX exports.
 4. **Track regressions.** Save a baseline before shipping and diff after deployment with `drift_baseline.py` and `drift_compare.py`.
 
@@ -134,8 +134,8 @@ Run a full SEO audit of https://example.com
 |---|---:|---|
 | Antigravity plugin manifests | 1 | `.antigravity-plugin/`, `plugin.json` |
 | SEO skills | 30 | `skills/`, `.agents/skills/` |
-| Specialist subagents (`model: inherit`) | 20 | `agents/`, `.agents/subagents/` |
-| Python audit scripts | 71 | `scripts/` |
+| Specialist subagents (`model: inherit`) | 20 | `agents/`, `.agents/agents/` |
+| Python audit scripts | 74 | `scripts/` |
 | Native lifecycle hooks | 2 | `hooks.json`, `hooks/antigravity-*.py` |
 | Optional extensions | 8 | `extensions/` |
 

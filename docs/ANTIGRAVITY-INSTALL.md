@@ -54,7 +54,7 @@ ANTIGRAVITY_CONFIG_DIR=/custom/antigravity/config ./install-antigravity.sh
 
 ## 2. Workspace Install
 
-Install the generated `.agents/skills/` (30 skills) and `.agents/subagents/` (20 specialist profiles) into any repository:
+Install the generated `.agents/skills/` (30 skills) and `.agents/agents/` (20 specialist profiles) into any repository:
 
 ```bash
 ./install-antigravity.sh --workspace /path/to/your/project
@@ -75,7 +75,7 @@ Clone and open the repository root directly in Google Antigravity or Gemini CLI.
 - `GEMINI.md`: root instructions for Antigravity and Gemini CLI
 - `AGENTS.md`: multi-platform instructions
 - `rules/AGENTS.md`: plugin-scoped rules
-- `.agents/skills/` and `.agents/subagents/`: generated Antigravity-native layer
+- `.agents/skills/` and `.agents/agents/`: generated Antigravity-native layer
 
 ## Verify Installation
 

@@ -33,18 +33,18 @@ Canonical skills in `skills/` use portable references. The generated `.agents/` 
 
 | Canonical / Claude Name | Google Antigravity Tool |
 |---|---|
-| `Read` | `view_file` |
-| `Write` | `write_to_file` |
-| `Edit` | `replace_file_content` |
+| `Read` | `read_file` |
+| `Write` | `write_file` |
+| `Edit` | `edit_file` |
 | `Bash` | `run_command` |
-| `Glob` | `find_by_name` |
-| `Grep` | `grep_search` |
-| `WebFetch` / `WebSearch` | `google:browse` / `google_search` |
+| `Glob` | `run_command` |
+| `Grep` | `run_command` |
+| `WebFetch` / `WebSearch` | `search_web` |
 | `Task` / `Agent` | `define_subagent` + `invoke_subagent` |
 
 ## Subagent Delegation Protocol
 
-Antigravity SEO includes **20 specialist subagent profiles** in `.agents/subagents/` (generated from `agents/*.md` with Anthropic model pins removed so they inherit your active Antigravity session model: Gemini Neon, Helium, Carbon, Hydrogen, Argon, or Orchestrator).
+Antigravity SEO includes **20 specialist subagent profiles** in `.agents/agents/` (generated from `agents/*.md` with Anthropic model pins removed so they inherit your active Antigravity session model: Gemini Neon, Helium, Carbon, Hydrogen, Argon, or Orchestrator).
 
 When running a full site audit (`seo-audit`):
 
