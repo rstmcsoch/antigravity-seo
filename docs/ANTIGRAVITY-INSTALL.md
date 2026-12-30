@@ -70,7 +70,7 @@ Windows PowerShell:
 
 Clone and open the repository root directly in Google Antigravity or Gemini CLI. The root contains:
 
-- `plugin.json`: native Antigravity plugin manifest
+- `.antigravity-plugin/plugin.json` and root `plugin.json`: native Antigravity plugin manifests (plus `.antigravity-plugin/marketplace.json`)
 - `hooks.json`: native Antigravity lifecycle hooks (`PreToolUse` and `PostToolUse`)
 - `GEMINI.md`: root instructions for Antigravity and Gemini CLI
 - `AGENTS.md`: multi-platform instructions

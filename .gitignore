@@ -145,6 +145,7 @@ indexnow-submit.sh
 # Generated cluster maps
 cluster-map.html
 !skills/seo-cluster/templates/cluster-map.html
+!.agents/skills/seo-cluster/templates/cluster-map.html
 CLUSTER-REPORT*.md
 
 # Generated SXO reports

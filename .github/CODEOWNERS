@@ -6,6 +6,7 @@
 *                                      @rstmcsoch
 
 # Native Antigravity plugin surface
+.antigravity-plugin/                   @rstmcsoch
 plugin.json                            @rstmcsoch
 hooks.json                             @rstmcsoch
 GEMINI.md                              @rstmcsoch

@@ -30,6 +30,16 @@ def test_root_plugin_json_valid_and_branded() -> None:
     assert isinstance(manifest.get("keywords"), list) and "antigravity" in manifest["keywords"]
     assert (ROOT / manifest["logo"]).is_file()
 
+    nested = json.loads(
+        (ROOT / ".antigravity-plugin" / "plugin.json").read_text(encoding="utf-8")
+    )
+    assert nested == manifest
+
+    marketplace = json.loads(
+        (ROOT / ".antigravity-plugin" / "marketplace.json").read_text(encoding="utf-8")
+    )
+    assert marketplace["plugins"][0]["name"] == "antigravity-seo"
+
 
 def test_root_hooks_json_matches_antigravity_schema() -> None:
     hooks = json.loads((ROOT / "hooks.json").read_text(encoding="utf-8"))

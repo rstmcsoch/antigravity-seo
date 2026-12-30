@@ -58,7 +58,7 @@ Where the upstream repository targets Claude Code and the `opencode-seo` fork ta
 
 ### Native Google Antigravity plugin layer
 
-- **Root `plugin.json`**: official Antigravity plugin manifest (`antigravity-seo`) with display name, logo, keywords, and suggested prompts.
+- **`.antigravity-plugin/` and root `plugin.json`**: official Antigravity plugin manifest (`antigravity-seo`) and marketplace manifest mirroring `.claude-plugin/` and `.codex-plugin/`, with display name, logo, keywords, and suggested prompts.
 - **Root `hooks.json`**: native Antigravity protojson lifecycle hooks:
   - `PreToolUse` (`hooks/antigravity-pretool.py`): blocks direct LLM reads/edits of isolated credential stores (`~/.config/antigravity-seo/`, legacy `~/.config/claude-seo/`, `$ANTIGRAVITY_SEO_PROFILE_DIR/`, `.shopify-env`), enforces read-only PostHog queries, and enforces DataForSEO budget checks.
   - `PostToolUse` (`hooks/antigravity-posttool.py`): validates JSON-LD Schema.org blocks after editing HTML/JSX/TSX/Astro/Vue/Svelte/JSON-LD/PHP files.

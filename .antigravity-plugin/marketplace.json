@@ -1,0 +1,47 @@
+{
+  "name": "rstmcsoch-antigravity-seo",
+  "owner": {
+    "name": "rstmcsoch",
+    "url": "https://github.com/rstmcsoch"
+  },
+  "interface": {
+    "displayName": "Antigravity SEO"
+  },
+  "plugins": [
+    {
+      "name": "antigravity-seo",
+      "displayName": "Antigravity SEO",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "description": "Universal SEO analysis plugin for Google Antigravity (Gemini). 30 sub-skills, 20 specialist subagent profiles, 71 Python scripts, native lifecycle hooks, and 8 optional MCP/API extensions.",
+      "author": {
+        "name": "rstmcsoch",
+        "url": "https://github.com/rstmcsoch"
+      },
+      "category": "marketing",
+      "homepage": "https://github.com/rstmcsoch/antigravity-seo",
+      "repository": "https://github.com/rstmcsoch/antigravity-seo",
+      "license": "MIT",
+      "keywords": [
+        "antigravity",
+        "google-antigravity",
+        "gemini",
+        "gemini-cli",
+        "seo",
+        "technical-seo",
+        "content-quality",
+        "e-e-a-t",
+        "schema-markup",
+        "core-web-vitals",
+        "local-seo",
+        "geo",
+        "aeo",
+        "ai-search",
+        "agent-readiness",
+        "mcp"
+      ]
+    }
+  ]
+}

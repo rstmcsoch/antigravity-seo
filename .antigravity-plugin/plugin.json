@@ -1,0 +1,56 @@
+{
+  "name": "antigravity-seo",
+  "displayName": "Antigravity SEO",
+  "version": "3.0.1",
+  "description": "Universal SEO analysis plugin for Google Antigravity (Gemini). 30 sub-skills, 20 specialist subagent profiles, 71 Python scripts, native lifecycle hooks, and 8 optional MCP/API extensions covering technical SEO, Core Web Vitals, E-E-A-T, schema markup, GEO/AEO, agent readiness, local SEO, e-commerce, international SEO, backlinks, and Google APIs.",
+  "author": {
+    "name": "rstmcsoch",
+    "url": "https://github.com/rstmcsoch"
+  },
+  "homepage": "https://github.com/rstmcsoch/antigravity-seo",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rstmcsoch/antigravity-seo"
+  },
+  "license": "MIT",
+  "logo": "assets/plugin-logo.png",
+  "keywords": [
+    "antigravity",
+    "google-antigravity",
+    "gemini",
+    "gemini-cli",
+    "seo",
+    "technical-seo",
+    "content-quality",
+    "e-e-a-t",
+    "schema-markup",
+    "core-web-vitals",
+    "local-seo",
+    "geo",
+    "aeo",
+    "ai-search",
+    "agent-readiness",
+    "llms-txt",
+    "sitemap",
+    "image-optimization",
+    "hreflang",
+    "google-search-console",
+    "pagespeed",
+    "crux",
+    "ga4",
+    "backlinks",
+    "bing-webmaster",
+    "semantic-clustering",
+    "sxo",
+    "drift-monitoring",
+    "ecommerce-seo",
+    "mcp"
+  ],
+  "suggestedPrompts": [
+    "Run a full SEO audit of https://example.com using Antigravity SEO",
+    "Check technical SEO, security headers, and Core Web Vitals for https://example.com",
+    "Analyze AI search (GEO) and agent readiness for https://example.com",
+    "Validate and generate Schema.org JSON-LD markup for my landing page",
+    "Set up the Antigravity SEO Python runtime and check its status with doctor"
+  ]
+}

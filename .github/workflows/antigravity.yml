@@ -31,9 +31,9 @@ jobs:
       - name: Check Antigravity generated target drift
         run: python3 scripts/build_antigravity.py --check
 
-      - name: Validate plugin.json and hooks.json
+      - name: Validate plugin and hook manifests
         run: |
-          python3 -c "import json; json.load(open('plugin.json')); json.load(open('hooks.json')); print('Manifests valid')"
+          python3 -c "import json; [json.load(open(p)) for p in ('plugin.json', '.antigravity-plugin/plugin.json', '.antigravity-plugin/marketplace.json', 'hooks.json')]; print('Manifests valid')"
 
       - name: Syntax check Antigravity scripts and hook adapters
         run: |

@@ -339,7 +339,7 @@ def _build_plugin_dist(dist_root: Path, mode: str = "installed") -> tuple[int, i
                 _copy_asset(src, stage / name)
 
         # Copy plugin directories.
-        for dirname in ("rules", "hooks", "scripts", "schema", "data", "assets", "extensions"):
+        for dirname in (".antigravity-plugin", "rules", "hooks", "scripts", "schema", "data", "assets", "extensions"):
             src_dir = ROOT / dirname
             if not src_dir.is_dir():
                 continue
