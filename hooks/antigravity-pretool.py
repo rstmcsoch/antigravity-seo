@@ -31,6 +31,9 @@ _HOOKS_DIR = Path(__file__).resolve().parent
 _GUARD_PATH = _HOOKS_DIR / "pretool-guard.py"
 
 _TOOL_NAME_MAP = {
+    "read_file": "Read",
+    "write_file": "Write",
+    "edit_file": "Edit",
     "view_file": "Read",
     "write_to_file": "Write",
     "replace_file_content": "Edit",
@@ -66,12 +69,12 @@ def _normalize_tool_input(tool_name: str, args: Any) -> dict[str, Any]:
         return {}
     out = dict(args)
     if "file_path" not in out:
-        for key in ("AbsolutePath", "TargetFile", "filePath", "path"):
+        for key in ("Path", "AbsolutePath", "TargetFile", "filePath", "path"):
             if isinstance(args.get(key), str) and args.get(key):
                 out["file_path"] = args[key]
                 break
     if "path" not in out:
-        for key in ("SearchPath", "SearchDirectory", "DirectoryPath", "AbsolutePath"):
+        for key in ("SearchPath", "SearchDirectory", "DirectoryPath", "Path", "AbsolutePath"):
             if isinstance(args.get(key), str) and args.get(key):
                 out["path"] = args[key]
                 break
@@ -93,6 +96,14 @@ def _effective_tool_name(raw_name: str, args: Any) -> str:
         tool = str(args.get("ToolName") or "").strip().lower()
         if server and tool:
             return f"mcp__{server}__{tool}"
+    # Normalize Antigravity eager MCP tool names (mcp_<server>_<tool>) to Claude form.
+    lower = raw_name.lower()
+    if lower.startswith("mcp_") and not lower.startswith("mcp__"):
+        rest = lower[4:]
+        if "_" in rest:
+            server, tool = rest.split("_", 1)
+            if server and tool:
+                return f"mcp__{server}__{tool}"
     return _TOOL_NAME_MAP.get(raw_name, raw_name)
 
 
@@ -110,7 +121,7 @@ def _check_antigravity_store(raw_name: str, tool_input: dict[str, Any]) -> tuple
     shared_mcp = os.path.join(home, ".gemini", "config", "mcp_config.json")
 
     candidates: list[str] = []
-    for key in ("file_path", "path", "pattern", "AbsolutePath", "TargetFile"):
+    for key in ("file_path", "path", "pattern", "Path", "AbsolutePath", "TargetFile"):
         val = tool_input.get(key)
         if isinstance(val, str) and val.strip():
             candidates.append(val.strip())

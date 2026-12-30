@@ -9,7 +9,7 @@ ${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo.
 
 Outputs:
   .agents/skills/        30 Antigravity-ready skills
-  .agents/subagents/     20 Antigravity subagent profiles (model: inherit)
+  .agents/agents/        20 Antigravity subagent profiles (model: inherit)
   dist/antigravity-seo/  (optional --dist) self-contained installable plugin
 
 Usage:
@@ -37,17 +37,32 @@ DIST_ROOT = ROOT / "dist" / "antigravity-seo"
 MARKER = ".antigravity-seo-generated"
 
 TOOL_MAP = {
-    "read": "view_file",
-    "write": "write_to_file",
-    "edit": "replace_file_content",
-    "multiedit": "replace_file_content",
+    "read": "read_file",
+    "read_file": "read_file",
+    "view_file": "read_file",
+    "write": "write_file",
+    "write_file": "write_file",
+    "write_to_file": "write_file",
+    "edit": "edit_file",
+    "edit_file": "edit_file",
+    "multiedit": "edit_file",
+    "replace_file_content": "edit_file",
     "bash": "run_command",
-    "glob": "find_by_name",
-    "grep": "grep_search",
-    "webfetch": "google:browse",
-    "websearch": "google_search",
+    "run_command": "run_command",
+    "glob": "run_command",
+    "find_by_name": "run_command",
+    "grep": "run_command",
+    "grep_search": "run_command",
+    "webfetch": "search_web",
+    "websearch": "search_web",
+    "search_web": "search_web",
+    "google:browse": "search_web",
+    "google_search": "search_web",
     "task": "invoke_subagent",
     "agent": "invoke_subagent",
+    "invoke_subagent": "invoke_subagent",
+    "call_mcp_tool": "call_mcp_tool",
+    "send_message": "send_message",
 }
 
 TEXT_SUFFIXES = frozenset(
@@ -102,7 +117,7 @@ and `invoke_subagent` for parallel specialist audits.
 - Wait reactively for subagent completion notifications (never poll in a loop).
 - If subagent tools are unavailable (for example in single-agent Gemini CLI
   sessions), execute each specialist section inline in order.
-- Specialist profiles are generated under `.agents/subagents/` (or `subagents/`
+- Specialist profiles are generated under `.agents/agents/` (or `agents/`
   in an installed plugin).
 """
 
@@ -178,22 +193,32 @@ def _rewrite_body(text: str, mode: str, *, is_skill_entry: bool = False, skill_n
     return text
 
 
-def _map_tools_list(raw: str) -> str:
-    # Drop inline YAML comment so strict parsers never read comment words as tools.
-    cleaned = raw.split("#", 1)[0].strip()
-    if not cleaned:
-        return ""
+def _map_tools_tokens(tokens: list[str]) -> list[str]:
     mapped: list[str] = []
     seen: set[str] = set()
-    for item in cleaned.split(","):
+    for item in tokens:
         token = item.strip()
         if not token:
             continue
-        target = TOOL_MAP.get(token.lower(), token)
+        lower = token.lower()
+        if lower.startswith(("mcp__", "mcp_", "dataforseo/", "dataforseo-", "posthog/", "posthog-")):
+            target = "call_mcp_tool"
+        else:
+            target = TOOL_MAP.get(lower, token)
         if target not in seen:
             seen.add(target)
             mapped.append(target)
-    return ", ".join(mapped)
+    if "send_message" not in seen:
+        mapped.append("send_message")
+    return mapped
+
+
+def _map_tools_list(raw: str) -> list[str]:
+    # Drop inline YAML comment so strict parsers never read comment words as tools.
+    cleaned = raw.split("#", 1)[0].strip()
+    if not cleaned:
+        return []
+    return _map_tools_tokens(cleaned.split(","))
 
 
 def _transform_agent(src: Path, mode: str) -> str:
@@ -206,22 +231,54 @@ def _transform_agent(src: Path, mode: str) -> str:
     body = raw[match.end() :]
     new_fm: list[str] = []
     has_model = False
-    for line in fm_lines:
+    has_subagent = False
+    has_main_agent = False
+    i = 0
+    while i < len(fm_lines):
+        line = fm_lines[i]
         if re.match(r"^maxTurns\s*:", line):
+            i += 1
             continue
         if re.match(r"^model\s*:", line):
             new_fm.append("model: inherit")
             has_model = True
+            i += 1
+            continue
+        if re.match(r"^subagent\s*:", line):
+            has_subagent = True
+            new_fm.append(line)
+            i += 1
+            continue
+        if re.match(r"^mainAgent\s*:", line):
+            has_main_agent = True
+            new_fm.append(line)
+            i += 1
             continue
         if re.match(r"^tools\s*:", line):
             _, _, value = line.partition(":")
-            mapped = _map_tools_list(value)
+            tokens: list[str] = []
+            if value.strip():
+                tokens.extend(value.split("#", 1)[0].split(","))
+            i += 1
+            while i < len(fm_lines) and re.match(r"^\s+-\s+", fm_lines[i]):
+                item = re.sub(r"^\s+-\s+", "", fm_lines[i]).split("#", 1)[0].strip()
+                if item:
+                    tokens.append(item)
+                i += 1
+            mapped = _map_tools_tokens(tokens)
             if mapped:
-                new_fm.append(f"tools: {mapped}")
+                new_fm.append("tools:")
+                for tool_name in mapped:
+                    new_fm.append(f"  - {tool_name}")
             continue
         new_fm.append(line)
+        i += 1
     if not has_model:
         new_fm.append("model: inherit")
+    if not has_subagent:
+        new_fm.append("subagent: true")
+    if not has_main_agent:
+        new_fm.append("mainAgent: false")
 
     rewritten_body = _rewrite_body(body, mode)
     return "---\n" + "\n".join(new_fm) + "\n---\n\n" + rewritten_body.lstrip("\n")
@@ -243,7 +300,9 @@ def _transform_skill_md(src: Path, mode: str, skill_name: str) -> str:
             _, _, value = line.partition(":")
             mapped = _map_tools_list(value)
             if mapped:
-                new_fm.append(f"tools: {mapped}")
+                new_fm.append("tools:")
+                for tool_name in mapped:
+                    new_fm.append(f"  - {tool_name}")
             continue
         new_fm.append(line)
 
@@ -316,12 +375,15 @@ def _build_workspace_target(target_root: Path, mode: str = "workspace") -> tuple
     with tempfile.TemporaryDirectory(prefix="antigravity-seo-build-") as tmp:
         stage = Path(tmp)
         skills_count = _generate_skills(stage / "skills", mode)
-        agents_count = _generate_subagents(stage / "subagents", mode)
+        agents_count = _generate_subagents(stage / "agents", mode)
         _write_marker(stage)
 
         target_root.mkdir(parents=True, exist_ok=True)
         _sync_generated_subdir(stage / "skills", target_root / "skills")
-        _sync_generated_subdir(stage / "subagents", target_root / "subagents")
+        _sync_generated_subdir(stage / "agents", target_root / "agents")
+        legacy_subagents = target_root / "subagents"
+        if legacy_subagents.exists():
+            shutil.rmtree(legacy_subagents)
         shutil.copy2(stage / MARKER, target_root / MARKER)
     return skills_count, agents_count
 
@@ -330,7 +392,7 @@ def _build_plugin_dist(dist_root: Path, mode: str = "installed") -> tuple[int, i
     with tempfile.TemporaryDirectory(prefix="antigravity-seo-dist-") as tmp:
         stage = Path(tmp)
         skills_count = _generate_skills(stage / "skills", mode)
-        agents_count = _generate_subagents(stage / "subagents", mode)
+        agents_count = _generate_subagents(stage / "agents", mode)
 
         # Copy native plugin root files.
         for name in ("plugin.json", "hooks.json", "GEMINI.md", "AGENTS.md", "requirements.txt", "pyproject.toml", "LICENSE", "PRIVACY.md", "SECURITY.md"):
@@ -394,13 +456,15 @@ def _check_workspace_target(target_root: Path, mode: str = "workspace") -> int:
     with tempfile.TemporaryDirectory(prefix="antigravity-seo-check-") as tmp:
         stage = Path(tmp)
         _generate_skills(stage / "skills", mode)
-        _generate_subagents(stage / "subagents", mode)
+        _generate_subagents(stage / "agents", mode)
         _write_marker(stage)
 
         diffs: list[str] = []
-        for sub in ("skills", "subagents"):
+        for sub in ("skills", "agents"):
             for line in _compare_dirs(stage / sub, target_root / sub):
                 diffs.append(f"{sub}/{line}")
+        if (target_root / "subagents").exists():
+            diffs.append("extra:   subagents/ (legacy directory; replaced by agents/)")
         marker_exp = (stage / MARKER).read_bytes()
         marker_act_path = target_root / MARKER
         if not marker_act_path.is_file() or marker_act_path.read_bytes() != marker_exp:
@@ -425,7 +489,7 @@ def main() -> int:
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Verify that .agents/skills and .agents/subagents match canonical sources.",
+        help="Verify that .agents/skills and .agents/agents match canonical sources.",
     )
     parser.add_argument(
         "--dist",

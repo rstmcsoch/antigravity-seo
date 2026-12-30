@@ -87,8 +87,9 @@ def profile_dir_or_exit() -> Path:
     except ValueError as exc:
         print(f"Error: {exc}", file=sys.stderr)
         raise SystemExit(1) from exc
-    if _active_env()[1]:
-        _warn_if_in_git_work_tree(directory)
+    active_var, raw_val = _active_env()
+    if raw_val:
+        _warn_if_in_git_work_tree(directory, active_var)
     return directory
 
 
@@ -128,12 +129,12 @@ def _dir_state(directory: Path) -> _DirState:
 
 
 @functools.cache
-def _warn_if_in_git_work_tree(directory: Path) -> None:
+def _warn_if_in_git_work_tree(directory: Path, active_var: str = ENV_VAR) -> None:
     """Cached so a script that loads several auth modules warns once."""
     work_tree = _git_work_tree(directory)
     if work_tree is not None:
         print(
-            f"Warning: {ENV_VAR} {directory} is inside the git work tree {work_tree}. "
+            f"Warning: {active_var} {directory} is inside the git work tree {work_tree}. "
             "Its API keys and OAuth token are one `git add` away from a commit; "
             "move the profile outside the repository.",
             file=sys.stderr,

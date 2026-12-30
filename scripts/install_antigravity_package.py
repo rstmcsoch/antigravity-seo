@@ -139,7 +139,7 @@ def main() -> int:
     parser.add_argument(
         "--workspace",
         type=Path,
-        help="Install generated .agents/skills and .agents/subagents into a workspace directory.",
+        help="Install generated .agents/skills and .agents/agents into a workspace directory.",
     )
     parser.add_argument(
         "--no-setup",

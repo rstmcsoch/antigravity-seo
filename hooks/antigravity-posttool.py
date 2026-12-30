@@ -47,7 +47,7 @@ def _extract_filepath(payload: dict[str, Any]) -> str | None:
         args = payload.get("tool_input") or payload.get("toolInput")
     if not isinstance(args, dict):
         return None
-    for key in ("TargetFile", "targetFile", "file_path", "filePath", "path"):
+    for key in ("Path", "TargetFile", "targetFile", "file_path", "filePath", "path"):
         val = args.get(key)
         if isinstance(val, str) and val.strip():
             return val.strip()
