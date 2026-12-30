@@ -1,15 +1,13 @@
 # Antigravity SEO: Multi-Platform Agent Instructions
 
-> Built first for **Google Antigravity** (App, IDE, `agy` CLI, SDK) and **Gemini CLI**,
-> while remaining compatible with **Cursor**, **Cursor Cloud Agents**, **Grok Build**,
-> **OpenAI Codex CLI**, **Cline**, **Aider**, and **Claude Code**.
+> Built for **Google Antigravity** (App, IDE, `agy` CLI, SDK) and **Gemini CLI**.
 >
-> Antigravity / Gemini users: see `GEMINI.md` and `plugin.json` for native plugin details.
-> Claude Code legacy layer: see `CLAUDE.md`.
+> Antigravity / Gemini users: see `GEMINI.md` and `.antigravity-plugin/plugin.json` for native plugin details.
+> For Claude Code or OpenCode V2, see [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) or [MADEVAL/opencode-seo](https://github.com/MADEVAL/opencode-seo).
 
 ## Cross-platform portability (v3.0.1)
 
-Every canonical skill in `skills/*/SKILL.md` is authored to a portable subset of the
+Every skill in `skills/*/SKILL.md` is authored to a portable subset of the
 Agent Skills spec. Validate compatibility via:
 
 ```bash
@@ -21,7 +19,7 @@ expects (`name`, `description`, optional `model`, optional `tools`) and warns
 on harness-specific features (`maxTurns`, inline comments in `tools`) that other
 harnesses may ignore.
 
-For the generated Google Antigravity target (`.agents/skills/` and
+For the generated Google Antigravity workspace layer (`.agents/skills/` and
 `.agents/subagents/`), run:
 
 ```bash
@@ -32,15 +30,14 @@ python3 scripts/build_antigravity.py --check
 
 | Harness | How to load antigravity-seo |
 |---|---|
-| **Google Antigravity** | **Primary target.** Ships root `plugin.json`, root `hooks.json`, `GEMINI.md`, `rules/AGENTS.md`, and generated `.agents/skills/` + `.agents/subagents/`. Install globally via `./install-antigravity.sh` (`~/.gemini/config/plugins/antigravity-seo/`). |
+| **Google Antigravity** | **Primary target.** Ships `.antigravity-plugin/`, root `plugin.json`, root `hooks.json`, `GEMINI.md`, `rules/AGENTS.md`, `skills/`, `agents/`, and generated `.agents/skills/` + `.agents/subagents/`. Install globally via `./install-antigravity.sh` (`~/.gemini/config/plugins/antigravity-seo/`). |
 | **Gemini CLI** | Open this repository in Gemini CLI; it loads `GEMINI.md` and `AGENTS.md`. Skills activate via `activate_skill <name>` or by referencing `skills/<name>/SKILL.md`. |
 | **Cursor** | Symlink or copy `skills/` and `agents/` into `.cursor/rules/`. Commands run as text prompts; the harness reads `SKILL.md` as context. |
 | **Cursor Cloud Agents** | Push the repo; Cloud Agents read `AGENTS.md` automatically at session start. |
-| **Grok Build** | Open this repository in Grok Build. It reads `AGENTS.md` and compatible plugins/skills without a separate layout. |
-| **OpenAI Codex CLI** | Reads `AGENTS.md` from project root and `.codex-plugin/plugin.json`. |
+| **Grok Build** | Open this repository in Grok Build. It reads `AGENTS.md` and skills cleanly. |
+| **OpenAI Codex CLI** | Reads `AGENTS.md` from project root (dedicated Codex plugin files were removed in this fork). |
 | **Cline** | Loads `AGENTS.md` from project root. Skills appear as system messages; subagent delegation falls back to inline execution. |
 | **Aider** | Reads `AGENTS.md` if present; otherwise falls back to `README.md`. Runs `seo-*` skills inline. |
-| **Claude Code** | Retains canonical `CLAUDE.md`, `.claude-plugin/`, `hooks/hooks.json`, `skills/`, and `agents/` for backward compatibility. |
 
 ### Tool-name compatibility
 
@@ -127,21 +124,22 @@ Antigravity lifecycle hooks, and 8 optional extensions.
 ## Architecture
 
 ```text
-plugin.json                # Native Google Antigravity plugin manifest
+.antigravity-plugin/       # Antigravity plugin manifest + marketplace.json
+plugin.json                # Root Antigravity plugin manifest
 hooks.json                 # Native Antigravity lifecycle hooks (root)
 GEMINI.md                  # Root instructions for Antigravity and Gemini CLI
 AGENTS.md                  # Multi-platform agent instructions
 rules/AGENTS.md            # Plugin-scoped rules loaded by Antigravity
 .agents/                   # Generated native Antigravity workspace layer
-  skills/                  # 30 skills rewritten for Antigravity tools/launcher
+  skills/                  # 30 Antigravity-native skills
   subagents/               # 20 subagent profiles (model: inherit)
-skills/                    # 30 canonical sub-skills
-agents/                    # 20 canonical subagent definitions
-hooks/                     # Antigravity adapters + legacy Claude hooks
+skills/                    # 30 Antigravity-native sub-skills
+agents/                    # 20 Antigravity-native subagent profiles
+hooks/                     # Antigravity PreToolUse / PostToolUse adapters & guards
 scripts/                   # 71 Python scripts + antigravity-seo launchers
 schema/                    # JSON-LD templates
 data/                      # Google updates dataset
-extensions/                # 8 optional extensions + Antigravity installer
+extensions/                # 8 optional extensions + Antigravity MCP installer
 ```
 
 ## Key Principles

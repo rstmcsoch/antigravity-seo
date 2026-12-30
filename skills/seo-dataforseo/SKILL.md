@@ -48,7 +48,7 @@ DataForSEO charges per API call. Be efficient:
 
 **Before every DataForSEO MCP call**, run cost estimation:
 ```
-"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run dataforseo_costs.py check <endpoint> [--count N]
+./scripts/antigravity-seo run dataforseo_costs.py check <endpoint> [--count N]
 ```
 
 - If `"status": "approved"` → proceed with the API call
@@ -59,7 +59,7 @@ DataForSEO charges per API call. Be efficient:
 - On Claude Code plugin installs, the `PostToolUse` hook (`hooks/pretool-guard.py`) automatically logs estimated spend to `dataforseo-ledger.json` (do NOT run `dataforseo_costs.py log` manually or spend will be double-counted).
 - On manual installs or non-Claude-Code harnesses without `hooks/hooks.json`, log the cost manually:
 ```
-"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run dataforseo_costs.py log <endpoint> <actual_cost>
+./scripts/antigravity-seo run dataforseo_costs.py log <endpoint> <actual_cost>
 ```
 
 **User commands for cost management:**

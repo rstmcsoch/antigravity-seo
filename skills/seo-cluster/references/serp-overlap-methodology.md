@@ -46,7 +46,7 @@ Do not merge those page identities without redirect or canonical evidence.
 Run the saved results through the bundled script:
 
 ```bash
-"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run serp_overlap.py serp-results.json > serp-overlap.json
+./scripts/antigravity-seo run serp_overlap.py serp-results.json > serp-overlap.json
 ```
 
 The script normalizes and deduplicates each result set once, computes every

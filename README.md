@@ -85,9 +85,9 @@ Where the upstream repository targets Claude Code and the `opencode-seo` fork ta
   - `install-antigravity.sh` / `install-antigravity.ps1` (`scripts/install_antigravity_package.py`) install globally to `~/.gemini/config/plugins/antigravity-seo/` or into any workspace with `--workspace <dir>`.
   - `extensions/install-antigravity.sh` / `extensions/install-antigravity.ps1` (`scripts/install_antigravity_extension.py`) configure optional MCP extensions in Antigravity's native `mcp_config.json` format with automatic `.bak` backups.
 
-### Compatibility preserved
+### Pure Antigravity repository
 
-The canonical `skills/`, `agents/`, `hooks/`, `CLAUDE.md`, `.claude-plugin/`, and `.codex-plugin/` directories remain intact so Cursor, Codex, Cline, Aider, Grok Build, and Claude Code can still load this repository.
+Claude Code and Codex plugin directories (`.claude-plugin/`, `.codex-plugin/`, `CLAUDE.md`, `install.sh`, `hooks/hooks.json`, `scripts/claude-seo`) and upstream marketing assets have been removed so this repository stays focused on **Google Antigravity** and **Gemini CLI**. For Claude Code or OpenCode V2, use [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) or [MADEVAL/opencode-seo](https://github.com/MADEVAL/opencode-seo) directly.
 
 ## Install
 
@@ -152,10 +152,9 @@ See [docs/ANTIGRAVITY-INSTALL.md](docs/ANTIGRAVITY-INSTALL.md) for detailed inst
 
 | Component | Count | Location |
 |---|---:|---|
-| SEO sub-skills (canonical) | 30 | `skills/` |
-| Native Antigravity skills (generated) | 30 | `.agents/skills/` |
-| Specialist subagents (canonical) | 20 | `agents/` |
-| Native Antigravity subagents (generated) | 20 | `.agents/subagents/` |
+| Antigravity plugin manifest | 1 | `.antigravity-plugin/`, `plugin.json` |
+| SEO sub-skills (Antigravity-native) | 30 | `skills/`, `.agents/skills/` |
+| Specialist subagents (`model: inherit`) | 20 | `agents/`, `.agents/subagents/` |
 | Python execution scripts | 71 | `scripts/` |
 | Optional extensions | 8 | `extensions/` |
 | Native lifecycle hooks | 2 | `hooks.json`, `hooks/antigravity-*.py` |
@@ -273,10 +272,10 @@ Reports and caches are stored locally on your machine. Analyzed page content is 
 </details>
 
 <details>
-<summary><b>Can I still use it with Claude Code, Cursor, Codex, Cline, or Aider?</b></summary>
+<summary><b>What about Claude Code or OpenCode?</b></summary>
 <br />
 
-Yes. Canonical `skills/`, `agents/`, `hooks/`, `CLAUDE.md`, `.claude-plugin/`, and `.codex-plugin/` are preserved alongside the native Antigravity layer.
+This repository is dedicated solely to **Google Antigravity** and **Gemini CLI** (all Claude Code and Codex plugin files have been removed). Use [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) for Claude Code or [MADEVAL/opencode-seo](https://github.com/MADEVAL/opencode-seo) for OpenCode V2.
 
 </details>
 

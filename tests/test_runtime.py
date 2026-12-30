@@ -24,9 +24,8 @@ def _fixture_root(tmp_path: Path) -> Path:
     root = tmp_path / "plugin root"
     (root / "scripts").mkdir(parents=True)
     (root / "extensions" / "banana" / "scripts").mkdir(parents=True)
-    (root / ".claude-plugin").mkdir()
     (root / "requirements.txt").write_text("requests>=2\n", encoding="utf-8")
-    (root / ".claude-plugin" / "plugin.json").write_text('{"version":"2.2.4"}\n', encoding="utf-8")
+    (root / "plugin.json").write_text('{"version":"2.2.4"}\n', encoding="utf-8")
     (root / "scripts" / "render_page.py").write_text("print('ok')\n", encoding="utf-8")
     (root / "extensions" / "banana" / "scripts" / "generate.py").write_text("print('ok')\n", encoding="utf-8")
     return root

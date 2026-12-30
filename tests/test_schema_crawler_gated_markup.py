@@ -35,7 +35,7 @@ SEO_ECOMMERCE_AGENT = REPO_ROOT / "agents" / "seo-ecommerce.md"
 
 UNVERIFIED_STATUS = "not visible to non-crawler fetches; unverified for crawlers"
 GSC_INSPECT_CMD = (
-    '"${claude_plugin_root}/scripts/claude-seo" run gsc_inspect.py '
+    "./scripts/antigravity-seo run gsc_inspect.py "
     "<url> --domain <audited-domain> --json"
 )
 
@@ -139,7 +139,7 @@ CANONICAL_SAMPLE = (
     "403/429 challenges or bot-filtered shells, not a normal 200 page without "
     "schema), report "
     '"not visible to non-crawler fetches; unverified for crawlers" until '
-    'verified with `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run '
+    'verified with `./scripts/antigravity-seo run '
     "gsc_inspect.py <url> --domain <audited-domain> --json` as the automated "
     "check (when Search Console is configured) or the Rich Results Test as "
     "the manual check. Without gating evidence, report missing markup "
@@ -307,7 +307,7 @@ def test_norm_preserves_heading_list_and_table_boundaries() -> None:
             "responses, or a vendor documentation notice). A normal HTTP 200 page "
             "without schema on a hosted store is still reported as missing. When "
             "Google Search Console is configured for the site, run "
-            '`"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run gsc_inspect.py '
+            '`./scripts/antigravity-seo run gsc_inspect.py '
             "<url> --domain <audited-domain> --json` as the automated check, or "
             "use the Rich Results Test as the manual live check; until then "
             'report "not visible to non-crawler fetches; unverified for crawlers". '
@@ -317,7 +317,7 @@ def test_norm_preserves_heading_list_and_table_boundaries() -> None:
         (
             "Only when evidence of crawler gating is present (vendor statement or "
             "blocked or stripped responses, not a normal 200 response), verify via "
-            '`"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run gsc_inspect.py '
+            '`./scripts/antigravity-seo run gsc_inspect.py '
             "<url> --domain <audited-domain> --json` (automated check if Search "
             "Console is configured) or Rich Results Test (manual check), and "
             'report "not visible to non-crawler fetches; unverified for crawlers". '
@@ -337,7 +337,7 @@ def test_norm_preserves_heading_list_and_table_boundaries() -> None:
             "Without gating evidence, report missing schema normally on hosted stores; "
             "only when there is evidence of crawler gating (vendor statement or "
             "blocked or stripped responses, not a normal 200 page without schema), "
-            'verify via `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run '
+            'verify via `./scripts/antigravity-seo run '
             "gsc_inspect.py <url> --domain <audited-domain> --json` as the automated "
             "check (when Search Console is configured) or the Rich Results Test as "
             'the manual check, and report "not visible to non-crawler fetches; '
@@ -436,12 +436,12 @@ def test_crawler_gating_helper_accepts_valid_paraphrases(valid_sample: str) -> N
         (
             "replacement_swapped_roles_drops_automated_pairing",
             CANONICAL_SAMPLE.replace(
-                '`"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run '
+                '`./scripts/antigravity-seo run '
                 "gsc_inspect.py <url> --domain <audited-domain> --json` "
                 "as the automated check (when Search Console is configured) "
                 "or the Rich Results Test as the manual check",
                 "the Rich Results Test as the automated check or "
-                '`"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run '
+                '`./scripts/antigravity-seo run '
                 "gsc_inspect.py <url> --domain <audited-domain> --json` "
                 "as the manual check (when Search Console is configured)",
             ),
@@ -450,7 +450,7 @@ def test_crawler_gating_helper_accepts_valid_paraphrases(valid_sample: str) -> N
         (
             "replacement_bare_gsc_inspect_without_launcher",
             CANONICAL_SAMPLE.replace(
-                '`"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run '
+                '`./scripts/antigravity-seo run '
                 "gsc_inspect.py <url> --domain <audited-domain> --json`",
                 "`gsc_inspect.py`",
             ),

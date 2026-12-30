@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import runtime  # noqa: E402
 
-LAUNCHER = ROOT / "scripts" / "claude-seo"
+LAUNCHER = ROOT / "scripts" / "antigravity-seo"
 MIN_MINOR = runtime.MIN_PYTHON[1]
 MAX_MINOR = runtime.MAX_PYTHON[1]
 
@@ -36,10 +36,10 @@ def test_runtime_range_is_three_eleven_to_three_fourteen() -> None:
 
 
 def test_every_copy_of_the_range_matches_runtime() -> None:
-    launcher = _read("scripts/claude-seo")
+    launcher = _read("scripts/antigravity-seo")
     assert f"min_minor={MIN_MINOR}" in launcher
     assert f"max_minor={MAX_MINOR}" in launcher
-    ps1 = _read("install.ps1")
+    ps1 = _read("scripts/antigravity-seo.ps1")
     assert f"$MinMinor = {MIN_MINOR}" in ps1
     assert f"$MaxMinor = {MAX_MINOR}" in ps1
     assert f'requires-python = ">=3.{MIN_MINOR}"' in _read("pyproject.toml")
@@ -51,23 +51,23 @@ def test_every_copy_of_the_range_matches_runtime() -> None:
     versions = [v.strip().strip('"') for v in matrix.group(1).split(",")]
     assert versions[0] == f"3.{MIN_MINOR}" and versions[-1] == f"3.{MAX_MINOR}"
     range_text = f"3.{MIN_MINOR} to 3.{MAX_MINOR}"
-    for doc in ("README.md", "docs/INSTALLATION.md"):
+    for doc in ("README.md", "docs/INSTALLATION.md", "docs/ANTIGRAVITY-INSTALL.md"):
         assert range_text in _read(doc), f"{doc} must state Python {range_text}"
 
 
 def test_no_launcher_or_workflow_still_accepts_three_ten() -> None:
-    for relative in ("scripts/claude-seo", "install.ps1", ".github/workflows/ci.yml",
-                     ".github/workflows/v2.yml", ".github/workflows/windows-smoke.yml"):
+    for relative in ("scripts/antigravity-seo", "scripts/antigravity-seo.ps1",
+                     ".github/workflows/ci.yml", ".github/workflows/antigravity.yml"):
         text = _read(relative)
         assert "(3, 10)" not in text, relative
         assert "'3.10'" not in text and '"3.10"' not in text, relative
 
 
-def test_powershell_installer_honors_override_and_versioned_fallbacks() -> None:
-    ps1 = _read("install.ps1")
-    assert "$env:CLAUDE_SEO_PYTHON" in ps1
-    assert "\"-3.$minor\"" in ps1
-    assert "\"python3.$minor\"" in ps1
+def test_powershell_launcher_honors_override_and_versioned_fallbacks() -> None:
+    ps1 = _read("scripts/antigravity-seo.ps1")
+    assert "$env:ANTIGRAVITY_SEO_PYTHON" in ps1
+    assert '"-3.$minor"' in ps1
+    assert '"python3.$minor"' in ps1
 
 
 def test_setup_refuses_an_unsupported_interpreter(monkeypatch, capsys) -> None:

@@ -24,9 +24,9 @@ The script reads files only. It never searches, scrapes or calls an API.
 To use a live page, fetch it first (both fetchers go through `url_safety.py`):
 
 ```bash
-"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run parse_html.py --url <product-url> --json > page-a.json
-"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run render_page.py <product-url> --mode auto --json > page-b.json
-"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run product_matrix.py specs.csv page-a.json page-b.json --format markdown
+./scripts/antigravity-seo run parse_html.py --url <product-url> --json > page-a.json
+./scripts/antigravity-seo run render_page.py <product-url> --mode auto --json > page-b.json
+./scripts/antigravity-seo run product_matrix.py specs.csv page-a.json page-b.json --format markdown
 ```
 
 Competitor data comes only from the competitor's own published pages or a

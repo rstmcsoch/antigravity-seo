@@ -6,9 +6,8 @@ description: >
   and designs hub-and-spoke content architecture. In Audit Mode, produces a
   keyword opportunity table, PAA/question queries, competitor snapshot, and
   content gap matrix within a bounded WebSearch budget.
-model: sonnet
-maxTurns: 40
-tools: Bash, WebSearch, WebFetch, Read, Write, Glob, Grep
+model: inherit
+tools: run_command, google_search, google:browse, view_file, write_to_file, find_by_name, grep_search
 ---
 
 <!-- Original concept: Lutfiya Miller, Semantic Cluster Engine (Pro Hub Challenge) -->
@@ -26,7 +25,7 @@ blog), run a bounded Audit Mode pass instead of an O(N^2) pairwise SERP matrix:
    (plus `homepage.json` and sitemap discovery output)
    instead of re-fetching pages. If `output_dir/raw/keyword-discovery.json` was
    not already generated in Stage 0, run
-   `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run keyword_discover.py --crawl output_dir/raw/crawl-summary.json --json`
+   `./scripts/antigravity-seo run keyword_discover.py --crawl output_dir/raw/crawl-summary.json --json`
    (never add `--autocomplete` on your own: it sends site-derived seed keywords to
    suggestqueries.google.com and ac.duckduckgo.com, so pass it only when your
    prompt states that the user agreed in this conversation to send keywords to
@@ -71,7 +70,7 @@ When given a seed keyword or set of keywords outside Audit Mode:
 3. **Collect SERPs** once per keyword, recording the ranked page-one organic URLs
    (up to 10; do not pad when features take slots) in `serp-results.json` as
    described in the methodology reference. Run
-   `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run serp_overlap.py serp-results.json > serp-overlap.json`.
+   `./scripts/antigravity-seo run serp_overlap.py serp-results.json > serp-overlap.json`.
 4. **Use the computed evidence**: scores are on a 10-result scale
    (`10 x shared / depth` at the longer SERP's depth): 7-10 = same post,
    4-6 = same cluster, 2-3 = interlink, 0-1 = separate. Use the returned
@@ -93,7 +92,7 @@ When given a seed keyword or set of keywords outside Audit Mode:
 ## How to Report Findings
 
 In standalone mode, provide a structured JSON cluster plan (`cluster-plan.json`
-matching `${CLAUDE_PLUGIN_ROOT}/skills/seo-cluster/references/hub-spoke-architecture.md`)
+matching `./skills/seo-cluster/references/hub-spoke-architecture.md`)
 plus `cluster-plan.md` covering the SERP overlap matrix, cluster assignments,
 template selections, internal link adjacency list, and cannibalization check.
 
@@ -108,9 +107,9 @@ before finishing, so a turn-budget stop never loses completed work:
 ## Reference Files
 
 Load on demand when you need detailed methodology:
-- `${CLAUDE_PLUGIN_ROOT}/skills/seo-cluster/references/serp-overlap-methodology.md`, Scoring algorithm and thresholds
-- `${CLAUDE_PLUGIN_ROOT}/skills/seo-cluster/references/hub-spoke-architecture.md`, Cluster structure and templates
-- `${CLAUDE_PLUGIN_ROOT}/skills/seo-cluster/references/execution-workflow.md`, Priority ordering and context injection
+- `./skills/seo-cluster/references/serp-overlap-methodology.md`, Scoring algorithm and thresholds
+- `./skills/seo-cluster/references/hub-spoke-architecture.md`, Cluster structure and templates
+- `./skills/seo-cluster/references/execution-workflow.md`, Priority ordering and context injection
 
 ## Cross-Skill Awareness
 

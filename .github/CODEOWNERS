@@ -29,8 +29,6 @@ SECURITY.md                            @rstmcsoch
 # Release + distribution
 install-antigravity.sh                 @rstmcsoch
 install-antigravity.ps1                @rstmcsoch
-install.sh                             @rstmcsoch
-install.ps1                            @rstmcsoch
 requirements.txt                       @rstmcsoch
 pyproject.toml                         @rstmcsoch
 CITATION.cff                           @rstmcsoch

@@ -27,7 +27,7 @@ _COUNT_PATTERNS = (
 
 def _candidate_files() -> list[Path]:
     files = [
-        ROOT / "CLAUDE.md",
+        ROOT / "GEMINI.md",
         ROOT / "AGENTS.md",
         ROOT / "README.md",
         ROOT / "scripts" / "page_checks.py",
