@@ -49,11 +49,22 @@ except ImportError:
     msvcrt = None
 
 # ----- paths -----
-# CLAUDE_SEO_CONFIG_DIR lets tests (and anyone running an isolated budget) point
-# the ledger somewhere other than the real one. Resolved at import.
-CONFIG_DIR = Path(
-    os.environ.get("CLAUDE_SEO_CONFIG_DIR") or Path.home() / ".config" / "claude-seo"
-)
+# ANTIGRAVITY_SEO_CONFIG_DIR (or legacy CLAUDE_SEO_CONFIG_DIR) lets tests and
+# isolated setups point the ledger somewhere other than the default directory.
+def _default_config_dir() -> Path:
+    override = os.environ.get("ANTIGRAVITY_SEO_CONFIG_DIR") or os.environ.get(
+        "CLAUDE_SEO_CONFIG_DIR"
+    )
+    if override:
+        return Path(override)
+    preferred = Path.home() / ".config" / "antigravity-seo"
+    legacy = Path.home() / ".config" / "claude-seo"
+    if not preferred.exists() and legacy.exists():
+        return legacy
+    return preferred
+
+
+CONFIG_DIR = _default_config_dir()
 CONFIG_FILE = CONFIG_DIR / "dataforseo-costs.json"
 LEDGER_FILE = CONFIG_DIR / "dataforseo-ledger.json"
 LOCK_FILE = CONFIG_DIR / "dataforseo-ledger.lock"

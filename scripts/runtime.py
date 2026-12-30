@@ -78,7 +78,11 @@ def _root() -> Path:
 
 
 def _plugin_version(root: Path) -> str:
-    for manifest in (root / ".claude-plugin" / "plugin.json", root / "runtime-plugin.json"):
+    for manifest in (
+        root / "plugin.json",
+        root / ".claude-plugin" / "plugin.json",
+        root / "runtime-plugin.json",
+    ):
         try:
             value = json.loads(manifest.read_text(encoding="utf-8")).get("version")
             if isinstance(value, str):
@@ -104,9 +108,15 @@ def _requirements_hash(root: Path) -> str:
 
 
 def _is_plugin(root: Path) -> bool:
-    if os.environ.get("CLAUDE_PLUGIN_DATA") or os.environ.get("CLAUDE_PLUGIN_ROOT"):
+    if any(
+        os.environ.get(var)
+        for var in ("PLUGIN_DATA", "PLUGIN_ROOT", "CLAUDE_PLUGIN_DATA", "CLAUDE_PLUGIN_ROOT")
+    ):
         return True
-    return (root / ".claude-plugin" / "plugin.json").is_file() and not (root / ".git").exists()
+    has_manifest = (root / "plugin.json").is_file() or (
+        root / ".claude-plugin" / "plugin.json"
+    ).is_file()
+    return has_manifest and not (root / ".git").exists()
 
 
 def _configured_data_dir(raw: str) -> Path:
@@ -123,10 +133,10 @@ def _configured_data_dir(raw: str) -> Path:
 
 
 def _data_dir(root: Path) -> tuple[Path, str]:
-    override = os.environ.get("CLAUDE_SEO_DATA_DIR")
+    override = os.environ.get("ANTIGRAVITY_SEO_DATA_DIR") or os.environ.get("CLAUDE_SEO_DATA_DIR")
     if override:
         return _configured_data_dir(override), "override"
-    plugin_data = os.environ.get("CLAUDE_PLUGIN_DATA")
+    plugin_data = os.environ.get("PLUGIN_DATA") or os.environ.get("CLAUDE_PLUGIN_DATA")
     if plugin_data:
         return _configured_data_dir(plugin_data), "plugin"
     if _is_plugin(root):
@@ -136,7 +146,11 @@ def _data_dir(root: Path) -> tuple[Path, str]:
             base = Path.home() / "Library" / "Application Support"
         else:
             base = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share"))
-        return (base / "claude-seo").resolve(), "plugin-fallback"
+        preferred = (base / "antigravity-seo").resolve()
+        legacy = (base / "claude-seo").resolve()
+        if not preferred.exists() and legacy.exists():
+            return legacy, "plugin-fallback"
+        return preferred, "plugin-fallback"
     return root, "manual"
 
 
@@ -172,9 +186,9 @@ def _python_supported() -> bool:
 def _python_range_message() -> str:
     found = f"{sys.version_info.major}.{sys.version_info.minor}"
     return (
-        f"Claude SEO needs Python {MIN_PYTHON[0]}.{MIN_PYTHON[1]} to "
+        f"Antigravity SEO needs Python {MIN_PYTHON[0]}.{MIN_PYTHON[1]} to "
         f"{MAX_PYTHON[0]}.{MAX_PYTHON[1]}. Found {found} ({sys.executable}). "
-        "Install a supported Python or set CLAUDE_SEO_PYTHON."
+        "Install a supported Python or set ANTIGRAVITY_SEO_PYTHON (or CLAUDE_SEO_PYTHON)."
     )
 
 

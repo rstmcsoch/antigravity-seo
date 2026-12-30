@@ -1,80 +1,64 @@
-# Contributing to claude-seo
+# Contributing to Antigravity SEO
 
-Thanks for your interest in contributing! Here's how to get involved.
+Thanks for your interest in contributing! Here is how to get involved.
 
 ## Reporting Bugs
 
-Open a [GitHub Issue](https://github.com/AgriciDaniel/claude-seo/issues) with:
+Open a [GitHub Issue](https://github.com/rstmcsoch/antigravity-seo/issues) with:
 
-- Your OS and Python version
+- Your OS, Antigravity surface (App / IDE / `agy` CLI / Gemini CLI), and Python version
 - The full error output (copy from terminal)
 - The command or step that failed
 - The URL you were analyzing (if applicable)
 
 ## Suggesting Features
 
-Use [GitHub Discussions](https://github.com/AgriciDaniel/claude-seo/discussions) for feature ideas and questions.
+Use [GitHub Discussions](https://github.com/rstmcsoch/antigravity-seo/discussions) for feature ideas and questions.
 
 ## Pull Requests
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/my-feature`)
 3. Make your changes
-4. Test with a sample URL before submitting
-5. Submit a PR with a clear description of what changed and why
+4. If you edited files under `skills/` or `agents/`, regenerate `.agents/`:
+   ```bash
+   python3 scripts/build_antigravity.py
+   ```
+5. Run checks before submitting:
+   ```bash
+   python3 scripts/build_antigravity.py --check
+   python3 scripts/portability_check.py
+   pytest tests/test_antigravity_port.py tests/test_portability.py tests/test_no_em_dash.py -q
+   ```
+6. Submit a PR with a clear description of what changed and why.
 
 ### Development Setup
 
-#### Option A: Local install
+#### Option A: Local setup
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/claude-seo.git
-cd claude-seo
-bash install.sh
+git clone https://github.com/rstmcsoch/antigravity-seo.git
+cd antigravity-seo
+./scripts/antigravity-seo setup
 ```
 
-#### Option B: GitHub Codespaces / VS Code Dev Containers
+#### Option B: Global Antigravity plugin install
 
-A `.devcontainer/devcontainer.json` is included so you can develop without any
-local setup. Two paths:
+```bash
+./install-antigravity.sh
+```
 
-- **GitHub Codespaces**: click **Code -> Codespaces -> Create codespace on
-  main** on the repo's GitHub page. You get a fully provisioned Python 3.12
-  environment with `requirements.txt` installed and Playwright + Chromium
-  ready, in about 60 seconds.
-- **VS Code Remote Containers**: with the [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-  installed, clone the repo locally then run **Dev Containers: Reopen in
-  Container** from the command palette.
+#### Option C: GitHub Codespaces / VS Code Dev Containers
 
-Both paths use the same image (`mcr.microsoft.com/devcontainers/python:3.12`)
-and post-create command (`pip install -r requirements.txt && playwright
-install chromium`). No additional setup needed for either.
+A `.devcontainer/devcontainer.json` is included so you can develop with Python 3.12, `requirements.txt`, and Playwright Chromium preinstalled.
 
 ### Guidelines
 
-- All Python scripts should output JSON for Claude Code to parse
-- Shell scripts should use `set -euo pipefail` for safety
-- SKILL.md files must stay under 500 lines
-- Reference files should be focused and under 200 lines
-- Follow kebab-case naming for all directories and files
-- Keep dependencies minimal
-
-### Code Style
-
-- Python: Follow PEP 8 conventions. Use `ruff check` or `flake8` for linting before submitting
-- Shell: Use `set -euo pipefail` and quote all variables
-- Markdown: Keep lines under 120 characters where practical
-
-## Community Extensions (Pro Hub Challenge)
-
-Claude SEO accepts community-built extensions through challenges and PRs.
-v1.9.0 integrated 5 challenge submissions and v1.9.7 added 9 community pull
-requests from 7 contributors. See [CONTRIBUTORS.md](CONTRIBUTORS.md) for the
-full credits.
-
-To submit a community extension:
-1. Build your skill/agent/script following the patterns in this repo
-2. Keep SKILL.md under 500 lines, references under 200 lines
-3. All URL-fetching scripts must route through `scripts/url_safety.py` — the canonical SSRF / DNS-rebinding layer (`validate_url()`, `safe_requests_session()`); never fetch a user-supplied URL without it. (`google_auth.py` is OAuth token lifecycle only — not an SSRF guard.)
-4. Include `original_author` in your SKILL.md frontmatter metadata
-5. Submit a PR or post in the [AI Marketing Hub](https://www.skool.com/ai-marketing-hub)
+- Python scripts should output structured JSON when `--json` is passed.
+- Shell scripts should use `set -euo pipefail` and quote variables.
+- Keep `SKILL.md` files under 500 lines and reference files focused.
+- Follow kebab-case naming for directories and files.
+- Keep `GEMINI.md` and `rules/AGENTS.md` under Antigravity's 24 KB rule limit.
+- Avoid em dashes (U+2014) in code, docs, and tests (`tests/test_no_em_dash.py` enforces this).
+- All URL-fetching scripts must route through `scripts/url_safety.py` (`validate_url()`, `safe_requests_session()`); never fetch user-supplied URLs directly.
+- Never commit API keys, OAuth tokens, or credential files.

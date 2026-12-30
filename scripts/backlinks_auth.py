@@ -54,7 +54,13 @@ except ImportError as _import_exc:
 from profile_paths import config_dir_fields, describe_config_dir, profile_dir_or_exit  # noqa: E402
 
 CONFIG_PATH = str(profile_dir_or_exit() / "backlinks-api.json")
-CACHE_DIR = os.path.expanduser("~/.cache/claude-seo/commoncrawl")
+_PREFERRED_CACHE = os.path.expanduser("~/.cache/antigravity-seo/commoncrawl")
+_LEGACY_CACHE = os.path.expanduser("~/.cache/claude-seo/commoncrawl")
+CACHE_DIR = (
+    _LEGACY_CACHE
+    if not os.path.exists(_PREFERRED_CACHE) and os.path.exists(_LEGACY_CACHE)
+    else _PREFERRED_CACHE
+)
 
 # Which services need which auth type
 SERVICE_AUTH = {
@@ -78,7 +84,9 @@ def _get_windows_current_user_sid() -> Optional[str]:
     """Resolve the current Windows user SID via `whoami /user /fo csv /nh`."""
     if os.name != "nt":
         return None
-    env_sid = os.environ.get("CLAUDE_SEO_WIN_SID", "").strip()
+    env_sid = (
+        os.environ.get("ANTIGRAVITY_SEO_WIN_SID") or os.environ.get("CLAUDE_SEO_WIN_SID") or ""
+    ).strip()
     if env_sid and _WINDOWS_SID_RE.fullmatch(env_sid):
         return env_sid
     try:

@@ -37,7 +37,7 @@ def test_unset_or_empty_variable_selects_the_default_directory(
         monkeypatch.delenv("CLAUDE_SEO_PROFILE_DIR", raising=False)
     else:
         monkeypatch.setenv("CLAUDE_SEO_PROFILE_DIR", value)
-    assert profile_paths.profile_dir() == home / ".config" / "claude-seo"
+    assert profile_paths.profile_dir() == home / ".config" / "antigravity-seo"
 
 
 @pytest.mark.parametrize("value", ["~/profiles/a", "~/profiles/a/"])
@@ -242,7 +242,7 @@ def test_dataforseo_budget_ignores_the_profile(tmp_path: Path) -> None:
         _isolated_env(tmp_path, str(tmp_path / "profile")),
     )
     assert proc.returncode == 0, proc.stderr
-    assert proc.stdout.strip() == str(tmp_path / "home" / ".config" / "claude-seo")
+    assert proc.stdout.strip() == str(tmp_path / "home" / ".config" / "antigravity-seo")
 
 
 def test_keyword_planner_reads_the_token_from_google_auth(
@@ -405,7 +405,7 @@ def test_unset_variable_does_not_need_path_home(
 
     monkeypatch.delenv("CLAUDE_SEO_PROFILE_DIR", raising=False)
     monkeypatch.setattr(Path, "home", classmethod(no_home))
-    assert profile_paths.profile_dir() == home / ".config" / "claude-seo"
+    assert profile_paths.profile_dir() == home / ".config" / "antigravity-seo"
 
 
 def test_keyword_planner_error_names_the_config_in_use(

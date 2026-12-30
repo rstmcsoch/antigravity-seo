@@ -1,342 +1,266 @@
 <!--
-  Claude SEO (claude-seo): free, open-source SEO audit plugin for Claude Code by Agrici Daniel.
-  Technical SEO, Core Web Vitals, E-E-A-T, Schema.org, AI search (GEO), local SEO, e-commerce and international SEO.
-  30 sub-skills and 20 specialist agents. MIT licensed.
+  Antigravity SEO (antigravity-seo): open-source SEO audit plugin and skill suite for Google Antigravity and Gemini.
+  Technical SEO, Core Web Vitals (INP), E-E-A-T, Schema.org, AI search (GEO/AEO), agent readiness, local SEO, e-commerce, and international SEO.
+  30 sub-skills, 20 specialist subagent profiles, 71 Python scripts, native Antigravity hooks, and 8 optional extensions. MIT licensed.
 -->
 
-<img src="assets/readme/v3/hero.svg" width="1200" height="420" alt="Claude SEO: rank in Google, get cited by AI. Three bots climb from #48 to #1 by fixing crawl, speed, schema, AI access and authority, then Google, ChatGPT, Perplexity, Gemini and Claude cite the site." />
+<p align="center">
+  <img src="assets/readme/antigravity-seo-hero.svg" width="1200" height="420" alt="Antigravity SEO: universal SEO plugin built natively for Google Antigravity and Gemini, featuring 30 skills, 20 subagents, 71 Python scripts, and 8 extensions." />
+</p>
 
-<h1 align="center">Claude SEO</h1>
+<h1 align="center">Antigravity SEO</h1>
 
 <p align="center">
-  <b>Free, open-source SEO audits inside <a href="https://claude.com/product/claude-code">Claude Code</a>.</b><br />
-  Rank higher in Google and get cited by AI search.
+  <b>Open-source SEO analysis plugin and skill suite built natively for Google Antigravity (App, IDE, <code>agy</code> CLI, SDK) and Gemini CLI.</b><br />
+  Technical SEO, Core Web Vitals, E-E-A-T, Schema.org, AI search (GEO/AEO), and agent readiness.
 </p>
 
 <p align="center">
+  <a href="https://github.com/rstmcsoch/antigravity-seo/actions/workflows/antigravity.yml"><img src="https://github.com/rstmcsoch/antigravity-seo/actions/workflows/antigravity.yml/badge.svg" alt="Antigravity CI" /></a>
+  <img src="https://img.shields.io/badge/Google%20Antigravity-Native%20Plugin-4285F4" alt="Google Antigravity Native Plugin" />
+  <img src="https://img.shields.io/badge/Gemini%20CLI-Compatible-7C3AED" alt="Gemini CLI Compatible" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
+  <a href="https://github.com/rstmcsoch/antigravity-seo/releases"><img src="https://img.shields.io/github/v/release/rstmcsoch/antigravity-seo" alt="Version" /></a>
+</p>
+
+<p align="center">
+  <a href="#origin-and-credits">Origin</a> ·
+  <a href="#what-was-adapted-for-antigravity">Antigravity Layer</a> ·
   <a href="#install">Install</a> ·
-  <a href="#see-it-in-action">Demo</a> ·
-  <a href="#real-results">Results</a> ·
-  <a href="#meet-the-team">Team</a> ·
-  <a href="#commands">Commands</a> ·
-  <a href="#pricing">Pricing</a> ·
+  <a href="#what-is-inside">What Is Inside</a> ·
+  <a href="#workflows">Workflows</a> ·
+  <a href="#extensions">Extensions</a> ·
+  <a href="#verification">Verification</a> ·
   <a href="#faq">FAQ</a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/AgriciDaniel/claude-seo/actions/workflows/ci.yml"><img src="https://github.com/AgriciDaniel/claude-seo/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://claude.com/product/claude-code"><img src="https://img.shields.io/badge/Claude%20Code-Plugin-blue" alt="Claude Code plugin" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
-  <a href="https://github.com/AgriciDaniel/claude-seo/releases"><img src="https://img.shields.io/github/v/release/AgriciDaniel/claude-seo" alt="Version" /></a>
-  <a href="tests/"><img src="https://img.shields.io/badge/tests-4773%20passing-brightgreen" alt="Tests" /></a>
-  <a href="https://github.com/AgriciDaniel/claude-seo"><img src="https://img.shields.io/github/stars/AgriciDaniel/claude-seo?style=flat" alt="GitHub stars" /></a>
-  <a href="https://www.skool.com/ai-marketing-hub-pro"><img src="https://img.shields.io/badge/AI%20Marketing%20Hub-Pro%20community-purple" alt="AI Marketing Hub Pro community" /></a>
-</p>
+## What this is
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/21053"><img src="https://trendshift.io/api/badge/repositories/21053" alt="AgriciDaniel/claude-seo on Trendshift: GitHub Trending #12 Repository Of The Day" width="250" height="55" /></a>
-</p>
+**Antigravity SEO** is a **Google Antigravity-native fork of [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo)**, with cross-platform generator and packaging architecture inspired by [MADEVAL/opencode-seo](https://github.com/MADEVAL/opencode-seo).
 
-**Claude SEO is a free SEO plugin for Claude Code.** Give it any website and it runs a full SEO audit in 10 to 15 minutes, then hands you a clear action plan, sorted by what matters most.
+Where the upstream repository targets Claude Code and the `opencode-seo` fork targets OpenCode V2, **this repository targets Google Antigravity and Gemini CLI first**. It keeps all 30 sub-skills, 20 specialist subagent definitions, 71 Python execution scripts, SSRF-safe fetchers, references, and schemas, and wraps them in a native Antigravity plugin layer (`plugin.json`, root `hooks.json`, `GEMINI.md`, `rules/AGENTS.md`, `.agents/skills/`, `.agents/subagents/`, Antigravity launchers, and `mcp_config.json` extension wiring).
 
-It checks everything a good SEO consultant would:
+| | Repository |
+|---|---|
+| **This fork** | [rstmcsoch/antigravity-seo](https://github.com/rstmcsoch/antigravity-seo) (Google Antigravity and Gemini CLI) |
+| **Upstream** | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) (Claude Code, MIT License) |
+| **Reference port** | [MADEVAL/opencode-seo](https://github.com/MADEVAL/opencode-seo) (OpenCode V2 adaptation) |
+| **License** | MIT, inherited from upstream |
 
-- **Technical SEO.** Crawlability, indexing, sitemaps, robots.txt, redirects, page speed and Core Web Vitals.
-- **Content quality.** E-E-A-T (experience, expertise, authority and trust), thin pages and topic coverage.
-- **Structured data.** Finds, validates and writes Schema.org markup for rich results.
-- **AI search (GEO).** How likely Google AI Overviews, AI Mode, ChatGPT, Perplexity and Gemini are to cite your pages.
-- **Local and e-commerce SEO.** Google Business Profile, reviews, map pack, product pages and international sites.
+## Origin and credits
 
-Claude SEO is built from 30 sub-skills and 20 specialist agents, and up to 18 agents work on your site at the same time. Every recommendation explains why it matters and how you will know it worked.
+- **Original project:** Claude SEO by [Agrici Daniel](https://agricidaniel.com/about) (MIT License). The SEO methodology, skill bodies, specialist agent prompts, reference docs, Python scripts, JSON-LD schemas, and SSRF protections originate upstream.
+- **Architectural inspiration:** [MADEVAL/opencode-seo](https://github.com/MADEVAL/opencode-seo) demonstrated keeping canonical `skills/` and `agents/` intact while generating a clean harness-native target layer with drift checking and dedicated installers.
+- **This repository:** adds the native Google Antigravity plugin manifest, lifecycle hook adapters, `GEMINI.md` and plugin rules, Antigravity target generator, `.agents/` workspace output, `ANTIGRAVITY_SEO_*` env vars with legacy fallbacks, launchers, installers, MCP extension manager, tests, and documentation.
+- **Upstream demos and marketing assets:** videos, star history, Search Console screenshots, and community links from the original Claude SEO project are not presented here as claims about this fork.
 
-## See it in action
+## What was adapted for Antigravity
 
-Two videos. The tour takes under four minutes: Coral, Violet and Red install Claude SEO, audit a real site and read the plan. The masterclass is the full walkthrough: 47 minutes, two live sites, a team of AI agents and every step explained.
+### Native Google Antigravity plugin layer
 
-<p align="center">
-  <a href="https://www.youtube.com/watch?v=1VQvcKMcVsk"><img src="assets/readme/homies-tour.jpg" width="49%" alt="Watch the Claude SEO video tour on YouTube: a full SEO team in your terminal, presented by Coral, Violet and Red" /></a>
-  <a href="https://www.youtube.com/watch?v=ahcFBHCOk_Y"><img src="assets/readme/masterclass-mega-seo.jpg" width="49%" alt="Watch the Claude SEO masterclass on YouTube: a full site audit of two live websites with AI agents, 47 minutes" /></a>
-</p>
+- **Root `plugin.json`**: official Antigravity plugin manifest (`antigravity-seo`) with display name, logo, keywords, and suggested prompts.
+- **Root `hooks.json`**: native Antigravity protojson lifecycle hooks:
+  - `PreToolUse` (`hooks/antigravity-pretool.py`): blocks direct LLM reads/edits of isolated credential stores (`~/.config/antigravity-seo/`, legacy `~/.config/claude-seo/`, `$ANTIGRAVITY_SEO_PROFILE_DIR/`, `.shopify-env`), enforces read-only PostHog queries, and enforces DataForSEO budget checks.
+  - `PostToolUse` (`hooks/antigravity-posttool.py`): validates JSON-LD Schema.org blocks after editing HTML/JSX/TSX/Astro/Vue/Svelte/JSON-LD/PHP files.
+- **`GEMINI.md` and `rules/AGENTS.md`**: native instructions automatically discovered by Google Antigravity (App, IDE, `agy` CLI, SDK) and Gemini CLI.
+- **Generated `.agents/` workspace layer** (built by `scripts/build_antigravity.py`):
+  - **`.agents/skills/`**: all 30 skills rewritten to use `./scripts/antigravity-seo` (zero `${CLAUDE_PLUGIN_ROOT}` placeholders), `ANTIGRAVITY_SEO_*` env vars, `~/.config/antigravity-seo/` paths, and Antigravity's `define_subagent` / `invoke_subagent` protocol.
+  - **`.agents/subagents/`**: all 20 specialist profiles stripped of Anthropic-only `model: sonnet`/`opus` and `maxTurns` fields, set to `model: inherit` so they run on your active Antigravity session model (Gemini Neon, Helium, Carbon, Hydrogen, Argon, or Orchestrator), and mapped to native Antigravity tool names (`view_file`, `write_to_file`, `replace_file_content`, `run_command`, `find_by_name`, `grep_search`, `google:browse`, `google_search`, `invoke_subagent`).
 
-<p align="center">
-  <a href="https://www.youtube.com/watch?v=1VQvcKMcVsk">The tour (4 min)</a> · <a href="https://www.youtube.com/watch?v=ahcFBHCOk_Y">The masterclass (47 min)</a>
-</p>
+### Runtime, launchers, and configuration
 
-Type `/seo` in Claude Code to see every command:
+- **`scripts/antigravity-seo`** (Unix/macOS) and **`scripts/antigravity-seo.ps1`** (Windows PowerShell) launchers forwarding to `scripts/runtime.py` using Python 3.11 to 3.14.
+- **`ANTIGRAVITY_SEO_*` environment variables** with automatic fallback to legacy `CLAUDE_SEO_*`:
+  - `ANTIGRAVITY_SEO_PYTHON`
+  - `ANTIGRAVITY_SEO_DATA_DIR`
+  - `ANTIGRAVITY_SEO_PROFILE_DIR`
+  - `ANTIGRAVITY_SEO_CONFIG_DIR`
+  - `ANTIGRAVITY_SEO_GOOGLE_AUTH`
+  - `ANTIGRAVITY_SEO_LOCAL_TARGETS`
+  - `ANTIGRAVITY_SEO_TRUSTED_PROXIES`
+  - `ANTIGRAVITY_SEO_CHROMIUM_NO_SANDBOX` / `ANTIGRAVITY_SEO_CHROMIUM_REQUIRE_SANDBOX`
+  - `ANTIGRAVITY_SEO_WIN_SID`
+- **Credentials and cache paths**: default to `~/.config/antigravity-seo/` and `~/.cache/antigravity-seo/`, automatically falling back to existing `~/.config/claude-seo/` or `~/.cache/claude-seo/` directories so existing setups are never lost.
+- **Installers and MCP wiring**:
+  - `install-antigravity.sh` / `install-antigravity.ps1` (`scripts/install_antigravity_package.py`) install globally to `~/.gemini/config/plugins/antigravity-seo/` or into any workspace with `--workspace <dir>`.
+  - `extensions/install-antigravity.sh` / `extensions/install-antigravity.ps1` (`scripts/install_antigravity_extension.py`) configure optional MCP extensions in Antigravity's native `mcp_config.json` format with automatic `.bak` backups.
 
-<img src="screenshots/seo-command-demo.webp" width="1040" height="678" alt="Typing /seo in Claude Code: the plugin lists every command, from /seo audit to /seo setup" />
+### Compatibility preserved
 
-Run a full audit and watch the agents fan out across the site:
-
-<img src="screenshots/seo-audit-demo.webp" width="1040" height="678" alt="Running /seo audit in Claude Code: a local crawl, twelve specialist agents in parallel, then category scores and the report files" />
-
-[Watch the full demo on YouTube](https://www.youtube.com/watch?v=COMnNlUakQk)
-
-## Real results
-
-The project's own site, [claude-seo.md](https://claude-seo.md), audited with Claude SEO from day one: 10.8K Search Console clicks in its first 12 weeks and a 99 mobile PageSpeed score.
-
-<img src="assets/readme/screen.svg" width="1200" height="751" alt="Real results: Google Search Console showing 10.8K clicks and 324K impressions for a new site between 23 March and 12 June 2026, next to a PageSpeed Insights report scoring 99 for performance and 100 for SEO." />
-
-## Meet the team
-
-<img src="assets/readme/v3/team.svg" width="1200" height="420" alt="The Claude SEO team: 19 of the 20 specialist agents on a website, each standing on the part it checks, shown one at a time with its role, model, ability and command." />
-
-<details>
-<summary><b>All 20 agents</b></summary>
-<br />
-
-| Agent | Role | Model | Command |
-|---|---|---|---|
-| `seo-technical` | Technical SEO Lead | Sonnet | `/seo technical` |
-| `seo-content` | Content Editor | Sonnet | `/seo content` |
-| `seo-schema` | Structured Data Engineer | Sonnet | `/seo schema` |
-| `seo-sitemap` | Sitemap Architect | Sonnet | `/seo sitemap` |
-| `seo-performance` | Performance Engineer | Sonnet | `/seo audit` |
-| `seo-visual` | Visual QA | Sonnet | `/seo audit` |
-| `seo-geo` | AI Search Analyst | Sonnet | `/seo geo` |
-| `seo-agentic` | Agent Readiness Analyst | Sonnet | `/seo agentic` |
-| `seo-local` | Local SEO Specialist | Sonnet | `/seo local` |
-| `seo-maps` | Maps Analyst | Sonnet | `/seo maps` |
-| `seo-google` | Google Data Analyst | Sonnet | `/seo google` |
-| `seo-backlinks` | Link Analyst | Sonnet | `/seo backlinks` |
-| Live data (extension) | Live Data Analyst | Sonnet | `/seo audit` |
-| `seo-image-gen` | Image Producer (extension) | Sonnet | `/seo image-gen` |
-| `seo-posthog` | PostHog Analyst (extension) | Sonnet | `/seo posthog` |
-| `seo-cluster` | Topic Strategist | Sonnet | `/seo cluster` |
-| `seo-sxo` | Search Experience Designer | Sonnet | `/seo sxo` |
-| `seo-drift` | Change Monitor | Sonnet | `/seo drift` |
-| `seo-ecommerce` | E-commerce Specialist | Sonnet | `/seo ecommerce` |
-| `seo-flow` | FLOW Strategist | Sonnet | `/seo flow` |
-
-</details>
-
-**Built for:**
-
-- **SEO agencies** that want weekly audits for every client instead of quarterly ones, with change monitoring to catch problems in between.
-- **In-house SEO teams** at SaaS, publishing and e-commerce companies that want a second pair of eyes before every review, AI search included.
-- **Freelance SEO consultants** who want to run an audit on the first call and show a real score and the top fixes before writing a proposal.
-
-## Commands
-
-<img src="assets/readme/v3/map.svg" width="1200" height="420" alt="The six groups of SEO commands on a map: audits, technical SEO, content, schema and AI search, local and commerce, and extensions. The crew walks the path and each of the 30 commands is ticked off." />
-
-30 core and extension commands in six groups. Open one to see what is inside; a few more extension commands are in the [full command reference](docs/COMMANDS.md).
-
-<details>
-<summary><b>Audits and Planning</b> (5 commands)</summary>
-<ul><li><code>/seo setup</code>: Create or refresh the isolated Python runtime and Chromium</li><li><code>/seo doctor</code>: Check runtime readiness without changing the system</li><li><code>/seo audit &lt;url&gt;</code>: Full website audit with parallel agents</li><li><code>/seo page &lt;url&gt;</code>: Deep single-page analysis</li><li><code>/seo plan &lt;type&gt;</code>: Strategic SEO planning (saas, local, ecommerce, publisher, agency)</li></ul>
-</details>
-<details>
-<summary><b>Technical SEO</b> (7 commands)</summary>
-<ul><li><code>/seo technical &lt;url&gt;</code>: Technical SEO audit across 9 categories</li><li><code>/seo sitemap &lt;url | generate&gt;</code>: Analyze or generate XML sitemaps</li><li><code>/seo images &lt;url&gt;</code>: Image optimization analysis</li><li><code>/seo hreflang &lt;url&gt;</code>: Hreflang and i18n SEO audit and generation</li><li><code>/seo programmatic &lt;url&gt;</code>: Programmatic SEO analysis and planning</li><li><code>/seo google [command]</code>: Google SEO APIs: GSC, PageSpeed, CrUX, Indexing, GA4, PDF reports</li><li><code>/seo drift baseline | compare | history &lt;url&gt;</code>: SEO drift monitoring with SQLite snapshots</li></ul>
-</details>
-<details>
-<summary><b>Content and E-E-A-T</b> (6 commands)</summary>
-<ul><li><code>/seo content &lt;url&gt;</code>: E-E-A-T and content quality analysis</li><li><code>/seo content-brief &lt;topic&gt;</code>: Content brief: target keywords, outline, internal links</li><li><code>/seo cluster &lt;keyword&gt;</code>: SERP-based semantic clustering</li><li><code>/seo sxo &lt;url&gt;</code>: Search Experience Optimization: page type, user stories, personas</li><li><code>/seo flow [stage]</code>: FLOW framework prompts (CC BY 4.0, evidence-led)</li><li><code>/seo competitor-pages &lt;url&gt;</code>: Competitor comparison page generation</li></ul>
-</details>
-<details>
-<summary><b>Schema and AI Search</b> (3 commands)</summary>
-<ul><li><code>/seo schema &lt;url&gt;</code>: Detect, validate and generate Schema.org markup</li><li><code>/seo geo &lt;url&gt;</code>: AI Overviews and Generative Engine Optimization</li><li><code>/seo agentic &lt;url&gt;</code>: Agent readiness: Lighthouse Agentic Browsing X/N, AI agent access, llms.txt, Markdown, WebMCP</li></ul>
-</details>
-<details>
-<summary><b>Local, Links, Commerce</b> (4 commands)</summary>
-<ul><li><code>/seo local &lt;url&gt;</code>: Local SEO: GBP, citations, reviews, map pack</li><li><code>/seo maps [command]</code>: Maps intelligence: geo-grid, GBP audit, reviews, competitors</li><li><code>/seo backlinks &lt;url&gt;</code>: Backlink profile analysis (Bing, Common Crawl, DataForSEO)</li><li><code>/seo ecommerce &lt;url&gt;</code>: E-commerce SEO and marketplace intelligence</li></ul>
-</details>
-<details>
-<summary><b>Extensions</b> (5 commands)</summary>
-<ul><li><code>/seo image-gen [use-case]</code>: AI image generation for SEO assets</li><li><code>/seo dataforseo [command]</code>: Live SEO data via DataForSEO</li><li><code>/seo posthog [command]</code>: PostHog product analytics: GA4 alternative or complement</li><li><code>/seo bing [command] &lt;url&gt;</code>: Bing Webmaster Tools + IndexNow URL submission</li><li><code>/seo unlighthouse &lt;url&gt;</code>: Multi-page Lighthouse runner, runs locally</li></ul>
-</details>
-
-## Pricing
-
-<img src="assets/readme/v3/shop.svg" width="1200" height="420" alt="Same items, two shops: an agency charges for an SEO audit, reporting, calls and a retainer while Claude SEO charges nothing. Over year one the agency total reaches $106,500. Illustrative pricing." />
-
-<details>
-<summary><b>The full comparison</b></summary>
-<br />
-
-| | Doing it by hand | Hiring an agency | SEO audit software | **Claude SEO** |
-|---|---|---|---|---|
-| **Time per audit** | 4 to 8 hours | 1 to 3 weeks | 10 to 45 minutes | **10 to 15 minutes** |
-| **Cost** | Billable hours | $2k to $15k+ per project | $99 to $999 a month | **Free, with your Claude Code plan** |
-| **Consistent checks** | Depends on who does it | Depends on the team | Yes | **Same checklist every time** |
-| **What you get** | A spreadsheet or PDF | A slide deck | A dashboard and CSV exports | **Markdown, PDF and JSON files you keep** |
-| **Your data stays with you** | Yes | No | No | **Yes, it runs on your machine** |
-| **Covers AI search** | Depends | Depends | Often months behind | **Yes, follows Google's latest guidance** |
-| **Each fix comes with a way to check it worked** | Sometimes | Sometimes | Rarely | **Yes** |
-
-> Typical market prices, for illustration. Your numbers may differ.
-
-</details>
-
-## How an audit works
-
-1. **It learns your site.** Claude SEO detects the type of business (SaaS, local, e-commerce, publisher or agency) and adjusts its checks.
-2. **The team fans out.** Up to 18 specialist agents audit the site in parallel: technical, content, schema, speed, AI search and more.
-3. **You get a plan, not a pile of warnings.** Findings are scored and sorted into a prioritized action plan. Each recommendation says what it is based on, what it depends on and how you will know it worked.
-
-Reports are saved as Markdown, and `/seo google report` turns them into a polished PDF, an interactive HTML report or an Excel workbook.
-
-<details>
-<summary><b>See a real report</b>: the start of a schema audit</summary>
-
-```markdown
-# Schema Markup Report: rankenstein.pro/about
-
-| Metric              | Value                                       |
-|---------------------|---------------------------------------------|
-| JSON-LD Blocks      | 3                                           |
-| Schema Types        | Organization, WebSite, SoftwareApplication  |
-| Critical Issues     | 2                                           |
-| Warnings            | 5                                           |
-| Passed Checks       | 18                                          |
-| Overall Grade       | B+ (solid foundation, actionable gaps)      |
-
-**Critical Issue:** The `founder` property only includes Daniel Agrici.
-Benjamin Samar (Co-Founder and Technical Director) is displayed on the page
-but absent from the schema. This content-schema mismatch can confuse search engines.
-```
-
-</details>
-
-Want the details? Read the [methodology](skills/seo/references/thinking-framework.md) and the [architecture](docs/ARCHITECTURE.md).
+The canonical `skills/`, `agents/`, `hooks/`, `CLAUDE.md`, `.claude-plugin/`, and `.codex-plugin/` directories remain intact so Cursor, Codex, Cline, Aider, Grok Build, and Claude Code can still load this repository.
 
 ## Install
 
-<img src="assets/readme/v3/install.svg" width="1200" height="420" alt="Installing Claude SEO: add the marketplace, install the plugin, 30 skills and 20 agents arrive, /seo setup readies the browser, then /seo audit starts the first level." />
+### Requirements
 
-You need [Claude Code](https://claude.com/product/claude-code) 1.0.33 or newer. Run these three commands inside it:
+- **Google Antigravity** (App, IDE, `agy` CLI, or SDK) or **Gemini CLI**.
+- **Python 3.11 to 3.14**.
+- **Node.js 22+** only if you install MCP extensions or Unlighthouse.
+- **Git** to clone the repository.
 
-```bash
-/plugin marketplace add AgriciDaniel/claude-seo
-/plugin install claude-seo@agricidaniel-claude-seo
-/seo setup
-```
-
-`/seo setup` prepares everything Claude SEO needs (its own Python environment and a headless browser) without touching the rest of your system. Run `/seo doctor` any time to check it.
-
-<details>
-<summary><b>Codex (limited, untested)</b></summary>
-<br />
-
-Claude SEO is built and tested for Claude Code. The repository also carries a Codex plugin manifest ([`.codex-plugin/plugin.json`](.codex-plugin/plugin.json)) and a Codex repo marketplace ([`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json)), so Codex can install it:
+### Global Antigravity plugin install (macOS / Linux)
 
 ```bash
-codex plugin marketplace add AgriciDaniel/claude-seo
+git clone https://github.com/rstmcsoch/antigravity-seo.git
+cd antigravity-seo
+./install-antigravity.sh
 ```
 
-Then install Claude SEO from the Codex plugin browser. Read the limits first, because Codex does not run everything the Claude Code install runs:
-
-- **Skills load.** In Codex you call a skill by typing `$` or `@` and picking `seo`, not with `/seo`. Ask it to run setup once, then to audit your site.
-- **The 20 sub-agents do not.** They are Claude Code subagent definitions in `agents/`. The Codex plugin docs say nothing about loading that folder, so a full audit does not fan out to them.
-- **The guard hooks do not run.** `hooks/hooks.json` holds three Claude Code guards: credential-file isolation, the DataForSEO spend and budget gate, and the PostHog read-only gate. The Codex manifest sets `"hooks": {}` so Codex does not load them, because their matchers use Claude Code tool names and they pass arguments in a form the Codex hooks docs do not describe. Under Codex the plugin adds no guard against reading your credential files under `~/.config/claude-seo/`, does not hold paid DataForSEO calls to your claude-seo budget, and does not limit PostHog to read-only queries. Rely on Codex's own sandbox and approval settings, and set spending limits at DataForSEO itself if you connect it.
-- **The bundled tools need `CLAUDE_PLUGIN_ROOT`.** Skills run `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo"`. Claude Code fills that path in. Codex documents the variable only for hook commands, not for the shell commands a skill runs. If a tool call fails with `/scripts/claude-seo: No such file or directory`, start Codex with `CLAUDE_PLUGIN_ROOT` set to the installed copy. Codex keeps one folder per installed version, so the path is `~/.codex/plugins/cache/agricidaniel-claude-seo/claude-seo/<version>/`, where `<version>` is the version you installed. Run `ls ~/.codex/plugins/cache/agricidaniel-claude-seo/claude-seo/` to see the folder name, and set the variable again after each update. This workaround is untested.
-
-</details>
-
-<details>
-<summary><b>Manual install: macOS and Linux</b></summary>
-<br />
-
-<img src="assets/readme/v3/plat-unix.svg" width="1200" height="260" alt="Manual install: macOS and Linux: the install typed out in a terminal" />
+Skip Chromium download (raw HTTP audits still work):
 
 ```bash
-git clone --depth 1 https://github.com/AgriciDaniel/claude-seo.git
-bash claude-seo/install.sh
+./install-antigravity.sh --skip-browser
 ```
 
-The clone is there so you can read `install.sh` first. The script does not install from that clone: it downloads the release tag pinned inside it and installs those files. Set `CLAUDE_SEO_TAG` to install another tag or branch.
-
-Download, review, then run (curl):
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/AgriciDaniel/claude-seo/v3.0.1/install.sh > install.sh
-cat install.sh        # review before running
-bash install.sh
-rm install.sh
-```
-
-</details>
-
-<details>
-<summary><b>Manual install: Windows (PowerShell)</b></summary>
-<br />
-
-<img src="assets/readme/v3/plat-win.svg" width="1200" height="260" alt="Manual install: Windows (PowerShell): the install typed out in a terminal" />
+### Global Antigravity plugin install (Windows PowerShell)
 
 ```powershell
-git clone --depth 1 https://github.com/AgriciDaniel/claude-seo.git
-powershell -ExecutionPolicy Bypass -File claude-seo\install.ps1
+git clone https://github.com/rstmcsoch/antigravity-seo.git
+cd antigravity-seo
+.\install-antigravity.ps1
 ```
 
-> **Why `git clone` instead of `irm | iex`?** Claude Code's own security guardrails flag `irm ... | iex` as a supply chain risk: downloading and executing remote code without verification. The `git clone` approach lets you inspect `claude-seo\install.ps1` before running it.
+Override the config directory with `ANTIGRAVITY_CONFIG_DIR` (defaults to `~/.gemini/config`).
 
-</details>
+### Workspace-only install (open in Antigravity or Gemini CLI)
 
-> **Free, and complete on its own.** Claude SEO is MIT licensed. Everything in this README is in the free version.
->
-> **Want the whole team, not just SEO?** [AI Marketing Hub Pro](https://www.skool.com/ai-marketing-hub-pro) members get **Home**: your entire AI marketing team. Clients, checklists, a team of AI agents you start and watch, schedules, sites, maps, and keyword and rank tracking with your own Search Console data. Joining Pro is also the best way to support this project. A star helps too.
-
-**Your first audit:**
+You can open this repository directly in Antigravity or Gemini CLI, or install `.agents/skills/` and `.agents/subagents/` into another project:
 
 ```bash
-claude                                   # start Claude Code
+./install-antigravity.sh --workspace /path/to/your/project
+```
 
-/seo audit https://example.com           # full site audit with a prioritized plan
-/seo page https://example.com/pricing    # one page, in depth
-/seo geo https://example.com             # how ready you are for AI search
-/seo schema https://example.com          # check and generate structured data
-/seo local https://example.com           # local SEO and Google Business Profile
+### Set up or check the Python runtime
+
+```bash
+./scripts/antigravity-seo setup          # isolated .venv + Playwright Chromium
+./scripts/antigravity-seo setup --skip-browser
+./scripts/antigravity-seo doctor         # read-only runtime check
+```
+
+### Uninstall
+
+```bash
+./install-antigravity.sh --uninstall
+```
+
+Credentials in `~/.config/antigravity-seo/` and caches in `~/.cache/antigravity-seo/` are preserved on uninstall; remove them manually if desired.
+
+See [docs/ANTIGRAVITY-INSTALL.md](docs/ANTIGRAVITY-INSTALL.md) for detailed instructions and troubleshooting.
+
+## What is inside
+
+| Component | Count | Location |
+|---|---:|---|
+| SEO sub-skills (canonical) | 30 | `skills/` |
+| Native Antigravity skills (generated) | 30 | `.agents/skills/` |
+| Specialist subagents (canonical) | 20 | `agents/` |
+| Native Antigravity subagents (generated) | 20 | `.agents/subagents/` |
+| Python execution scripts | 71 | `scripts/` |
+| Optional extensions | 8 | `extensions/` |
+| Native lifecycle hooks | 2 | `hooks.json`, `hooks/antigravity-*.py` |
+
+Areas covered:
+
+- **Technical SEO:** crawlability, indexability, redirects, security headers, TLS, sitemaps, robots.txt, JS rendering, and Core Web Vitals (**LCP**, **INP**, **CLS**).
+- **Content quality:** E-E-A-T evaluation, readability, information density, templated metadata detection, cross-page fact consistency, and content briefs.
+- **Structured data:** Schema.org detection, JSON-LD validation, rich-result checks, and markup generation.
+- **GEO / AEO and agent readiness:** AI Overviews / ChatGPT / Perplexity citability, AI crawler access, `llms.txt`, WebMCP, and Lighthouse Agentic Browsing.
+- **Local, e-commerce, and international SEO:** Google Business Profile signals, geo-grids, product schema, merchant checks, and hreflang/i18n parity.
+- **Growth and monitoring:** backlinks (Bing Webmaster, Common Crawl), Google APIs (GSC, PageSpeed, CrUX, Indexing, GA4), semantic clustering, SXO, drift monitoring, programmatic SEO, competitor comparison pages, and the FLOW framework.
+
+## Workflows
+
+Ask Antigravity naturally or invoke a skill by workflow name:
+
+```text
+Run a full SEO audit of https://example.com
+Run a technical SEO and Core Web Vitals check on https://example.com
+Analyze AI search (GEO) and agent readiness for https://example.com
+Validate and generate Schema.org markup for https://example.com
+Check sitemap and robots.txt for https://example.com
+Audit local SEO signals for https://example.com
+Capture a drift baseline for https://example.com
+```
+
+Or run scripts directly from the terminal:
+
+```bash
+./scripts/antigravity-seo run fetch_page.py https://example.com
+./scripts/antigravity-seo run parse_html.py --url https://example.com
+./scripts/antigravity-seo run page_checks.py --url https://example.com
+./scripts/antigravity-seo run transport_check.py https://example.com
+./scripts/antigravity-seo run sitemap_discovery.py https://example.com --json
+./scripts/antigravity-seo run pagespeed_check.py https://example.com --json
+./scripts/antigravity-seo run drift_baseline.py https://example.com
+```
+
+See [docs/COMMANDS.md](docs/COMMANDS.md) for the complete command reference.
+
+## How a full audit works
+
+1. **Initial crawl and fetch.** Antigravity fetches target pages through SSRF-safe Python scripts (`url_safety.py`), automatically using headless Playwright Chromium when JavaScript rendering is required, and saves artifacts under `{domain}-audit/raw/`.
+2. **Parallel specialist subagents.** Independent specialist profiles from `.agents/subagents/` run in parallel via `invoke_subagent` using `Model: "inherit"` (your active Gemini/Antigravity model). Each specialist writes to `{domain}-audit/findings/`.
+3. **Merge and prioritize.** Findings are combined into a scored report and prioritized action plan (Critical, High, Medium, Low), with optional HTML/PDF/XLSX exports.
+4. **Single-agent fallback.** In hosts without subagent dispatch (such as standalone Gemini CLI), specialists execute inline in sequence.
+
+## Extensions
+
+Antigravity SEO works out of the box with no API keys. Eight optional extensions add live data when you provide your own accounts:
+
+| Extension | Type | Purpose |
+|---|---|---|
+| `banana` | MCP | AI image generation via `nanobanana-mcp` (Gemini) |
+| `dataforseo` | MCP | Live SERP, keyword, backlink, and AI visibility data (paid per use) |
+| `firecrawl` | MCP | JavaScript-heavy full-site crawling and mapping |
+| `posthog` | MCP | Product analytics (Streamable HTTP, read-only guarded) |
+| `bing-webmaster` | REST API | Bing Webmaster Tools data and IndexNow submission |
+| `matomo` | REST API | Matomo Reporting API integration |
+| `shopify` | CLI | Signed sitemap crawl of a Shopify store you administer |
+| `unlighthouse` | CLI | Multi-page Lighthouse audits via Node.js |
+
+Manage extensions for Antigravity with:
+
+```bash
+./extensions/install-antigravity.sh --list
+./extensions/install-antigravity.sh dataforseo --dry-run
+./extensions/install-antigravity.sh dataforseo
+./extensions/install-antigravity.sh --uninstall dataforseo
+```
+
+See [docs/ANTIGRAVITY-MCP.md](docs/ANTIGRAVITY-MCP.md) and [docs/MCP-INTEGRATION.md](docs/MCP-INTEGRATION.md).
+
+## Verification
+
+```bash
+python3 scripts/build_antigravity.py --check
+python3 scripts/portability_check.py
+pytest tests/test_antigravity_port.py tests/test_portability.py tests/test_no_em_dash.py -q
 ```
 
 ## FAQ
 
 <details>
-<summary><b>What is Claude SEO?</b></summary>
-<br />
-
-A free, open-source SEO audit tool that runs inside Claude Code. It checks technical SEO, Core Web Vitals, content quality, Schema.org structured data, AI search readiness, local SEO, e-commerce and international SEO, then gives you a prioritized action plan. It follows Google's own documentation, including the [AI Optimization Guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
-
-</details>
-
-<details>
-<summary><b>Is it really free?</b></summary>
-<br />
-
-Yes. It is MIT licensed, with no per-site pricing, no usage limits and no tracking. You only need Claude Code. A few optional extensions connect to paid services where you bring your own account, but everything works without them.
-
-</details>
-
-<details>
 <summary><b>Do I need API keys?</b></summary>
 <br />
 
-No. Claude SEO works out of the box. If you want real field data, you can connect free Google APIs (PageSpeed Insights, Chrome UX Report, Search Console and Google Analytics 4) with `/seo google setup`. Your keys stay on your machine.
+No. Core audits work without API keys. Optional free Google APIs (PageSpeed Insights, CrUX, Search Console, GA4) and optional extensions can be connected when you want field data or live SERP/backlink intelligence. Keys stay local on your machine in `~/.config/antigravity-seo/`.
 
 </details>
 
 <details>
-<summary><b>How does it help with AI search like Google AI Overviews and ChatGPT?</b></summary>
+<summary><b>Which models does Antigravity SEO use?</b></summary>
 <br />
 
-Google says optimizing for AI search is still SEO, so Claude SEO starts with the basics that AI answers rely on: being indexed, fast and clear. Then `/seo geo` scores how easy your pages are to quote, checks that AI crawlers can reach them and looks at your brand's presence on Wikipedia, Reddit, YouTube and LinkedIn. `/seo agentic` checks how well AI agents can use your site.
+Every generated subagent in `.agents/subagents/` uses `model: inherit`, so it automatically uses whichever model you select in Google Antigravity (Gemini Neon, Gemini Helium, Gemini Carbon, Gemini Hydrogen, Gemini Argon, or Orchestrator) with no Anthropic model pins.
 
 </details>
 
 <details>
-<summary><b>Does it work on JavaScript sites like Next.js, React or Vue?</b></summary>
+<summary><b>Does it handle JavaScript SPAs like Next.js, React, or Vue?</b></summary>
 <br />
 
-Yes. When a page needs JavaScript to show its content, Claude SEO opens it in a headless browser automatically, so single-page apps are audited as visitors see them.
-
-</details>
-
-<details>
-<summary><b>How is it different from Screaming Frog or other SEO tools?</b></summary>
-<br />
-
-Crawlers like Screaming Frog crawl faster and deeper, and big SEO suites have their own backlink databases. Claude SEO does something else: it explains what it finds, sorts it by impact, covers AI search in depth and lets you ask follow-up questions in plain English. Many people use both.
+Yes. When a page requires JavaScript to render its content, the runtime automatically falls back to Playwright Chromium (installed by `./scripts/antigravity-seo setup`).
 
 </details>
 
@@ -344,84 +268,22 @@ Crawlers like Screaming Frog crawl faster and deeper, and big SEO suites have th
 <summary><b>Does my data leave my computer?</b></summary>
 <br />
 
-Claude SEO runs inside Claude Code, so the pages and data it analyzes are sent to Claude, Anthropic's model, the same as anything else you work on in Claude Code. Reports are saved as files on your machine. No SEO service or other third party sees your data unless you connect an extension or API yourself. Besides the site you audit, some checks read public sources such as Wikipedia, Reddit and Common Crawl. See [PRIVACY.md](PRIVACY.md) for the full list.
+Reports and caches are stored locally on your machine. Analyzed page content is processed by whichever model/provider your Antigravity or Gemini CLI session uses. No third-party SEO API receives your data unless you connect an extension or Google API yourself. See [PRIVACY.md](PRIVACY.md).
 
 </details>
 
 <details>
-<summary><b>Good to know: requirements, limits and uninstall</b></summary>
+<summary><b>Can I still use it with Claude Code, Cursor, Codex, Cline, or Aider?</b></summary>
 <br />
 
-**Requirements.** Claude Code 1.0.33 or newer, Python 3.11 to 3.14, and Node.js on your `PATH`. The plugin's hooks, including the security and DataForSEO budget guard, are started through `node` and do not run without it. Extensions that install an MCP server or Unlighthouse need Node.js 22 or newer. `/seo setup` installs the headless browser for you.
-
-**Cost of a full audit.** All 20 specialist agents default to Sonnet for faster, more affordable parallel audits; a full `/seo audit` still uses more of your Claude plan than a single-page check. You can change any agent's model in its file under [`agents/`](agents/).
-
-**Limits.** Without Google API keys, Core Web Vitals are lab estimates and indexing is inferred from the page. Pages that load key content only after scrolling or clicking can give noisy results.
-
-**Uninstall.** Installed as a plugin: `/plugin uninstall claude-seo@agricidaniel-claude-seo`. Installed manually:
-
-```bash
-git clone --depth 1 https://github.com/AgriciDaniel/claude-seo.git
-bash claude-seo/uninstall.sh
-```
-
-Uninstalling removes the skills and agents only. Credentials and DataForSEO spend records in `~/.config/claude-seo/` and extension MCP server entries in `~/.claude.json` are left in place: delete that folder yourself, and remove each MCP entry with that extension's `uninstall.sh` or `claude mcp remove <name>`.
+Yes. Canonical `skills/`, `agents/`, `hooks/`, `CLAUDE.md`, `.claude-plugin/`, and `.codex-plugin/` are preserved alongside the native Antigravity layer.
 
 </details>
 
-## Extensions
+## Docs
 
-Optional add-ons that bring in more data. Claude SEO works fully without them.
+[Antigravity Install](docs/ANTIGRAVITY-INSTALL.md) · [Antigravity MCP](docs/ANTIGRAVITY-MCP.md) · [Installation](docs/INSTALLATION.md) · [Commands](docs/COMMANDS.md) · [Architecture](docs/ARCHITECTURE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Security](SECURITY.md) · [Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md) · [Contributors](CONTRIBUTORS.md)
 
-- **Banana:** AI images for SEO, from social previews to blog heroes ([Claude Banana](https://github.com/AgriciDaniel/banana-claude))
-- **DataForSEO:** live search results, keyword, backlink and AI visibility data, paid per use with your own account
-- **Firecrawl:** crawls JavaScript-heavy sites and maps their pages, with your own account
-- **Bing Webmaster:** Bing data plus instant IndexNow submission
-- **Unlighthouse:** Lighthouse scores for every page of your site
-- **PostHog** and **Matomo:** traffic from your own analytics next to the SEO findings
-- **Shopify Crawler Access:** a complete, sitemap-driven crawl of a Shopify store you
-  administer, signed with the store's own Crawler Access signature
+## License
 
-Setup guides live in [`extensions/`](extensions/).
-
-Integrations built and maintained by other people, in their own repositories, can be listed in [Community integrations](docs/COMMUNITY-INTEGRATIONS.md). They are not part of Claude SEO and are not audited by it.
-
-## Star history
-
-<a href="https://www.star-history.com/#AgriciDaniel/claude-seo&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=AgriciDaniel/claude-seo&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=AgriciDaniel/claude-seo&type=Date" />
-    <img alt="Claude SEO GitHub stars over time" src="https://api.star-history.com/svg?repos=AgriciDaniel/claude-seo&type=Date" width="720" />
-  </picture>
-</a>
-
-## More from the same family
-
-| Project | What it does |
-|---|---|
-| [Claude Blog](https://github.com/AgriciDaniel/claude-blog) | Writes and optimizes blog posts from your SEO findings |
-| [Claude Banana](https://github.com/AgriciDaniel/banana-claude) | AI image generation for SEO assets and posts |
-| [ChatGPT SEO](https://github.com/AgriciDaniel/chatgpt-seo) | Turns a page, draft or SEO export into a sourced fix plan inside ChatGPT |
-| [FLOW](https://github.com/AgriciDaniel/flow) | An evidence-led SEO framework with 42 AI prompts |
-
-**Docs:** [Installation](docs/INSTALLATION.md) · [Commands](docs/COMMANDS.md) · [Architecture](docs/ARCHITECTURE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Extensions setup](docs/MCP-INTEGRATION.md) · [Security](SECURITY.md) · [Privacy](PRIVACY.md) · [Contributors](CONTRIBUTORS.md)
-
-## License and contributing
-
-MIT License, see [LICENSE](LICENSE). Contributions are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md) first and mention the checks you ran in your pull request.
-
-## Author
-
-Built by **[Agrici Daniel](https://agricidaniel.com/about)**, AI Workflow Architect, with help from the [AI Marketing Hub Pro](https://www.skool.com/ai-marketing-hub-pro) community.
-
-<img src="assets/readme/v3/credits.svg" width="1200" height="420" alt="Thanks for playing: the three bots by a bonfire fed with search engine logos while the credits crawl into the stars." />
-
-<p align="center">Claude SEO is free. Pro members get Home and keep this project going.</p>
-
-<p align="center">
-  <a href="https://www.youtube.com/@AgriciDaniel"><img src="assets/readme/btn-youtube.svg" width="137" height="44" alt="Claude Code tutorials and demos on YouTube" /></a>
-  <a href="https://www.skool.com/ai-marketing-hub"><img src="assets/readme/btn-hub.svg" width="210" height="44" alt="AI Marketing Hub, the free community on Skool" /></a>
-  <a href="https://www.skool.com/ai-marketing-hub-pro"><img src="assets/readme/btn-pro.svg" width="155" height="44" alt="AI Marketing Hub Pro" /></a>
-</p>
-
+MIT License. See [LICENSE](LICENSE). Original Claude SEO copyright (c) Agrici Daniel; Antigravity SEO adaptation maintained by [@rstmcsoch](https://github.com/rstmcsoch).

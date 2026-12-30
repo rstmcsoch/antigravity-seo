@@ -1,33 +1,38 @@
-# CODEOWNERS for claude-seo
+# CODEOWNERS for antigravity-seo
 #
-# Every change to this repository routes review to @AgriciDaniel.
-# Sections below let us call out security-critical paths so a future
-# co-maintainer cannot accidentally land a change without the right
-# eyes on it.
+# Every change to this repository routes review to @rstmcsoch.
 
-# Default owner — every file unless overridden below.
-*                                   @AgriciDaniel
+# Default owner: every file unless overridden below.
+*                                      @rstmcsoch
+
+# Native Antigravity plugin surface
+plugin.json                            @rstmcsoch
+hooks.json                             @rstmcsoch
+GEMINI.md                              @rstmcsoch
+rules/AGENTS.md                        @rstmcsoch
+scripts/build_antigravity.py           @rstmcsoch
+scripts/install_antigravity_package.py @rstmcsoch
+scripts/install_antigravity_extension.py @rstmcsoch
+hooks/antigravity-pretool.py           @rstmcsoch
+hooks/antigravity-posttool.py          @rstmcsoch
 
 # Security-critical: SSRF + DNS rebinding + credential handling.
-scripts/url_safety.py               @AgriciDaniel
-scripts/google_auth.py              @AgriciDaniel
-scripts/backlinks_auth.py           @AgriciDaniel
-scripts/render_page.py              @AgriciDaniel
-scripts/fetch_page.py               @AgriciDaniel
-scripts/capture_screenshot.py       @AgriciDaniel
-tests/test_url_safety.py            @AgriciDaniel
-SECURITY.md                         @AgriciDaniel
+scripts/url_safety.py                  @rstmcsoch
+scripts/google_auth.py                 @rstmcsoch
+scripts/backlinks_auth.py              @rstmcsoch
+scripts/render_page.py                 @rstmcsoch
+scripts/fetch_page.py                  @rstmcsoch
+scripts/capture_screenshot.py          @rstmcsoch
+SECURITY.md                            @rstmcsoch
 
-# Release + distribution: install scripts and version pinning are the
-# supply-chain surface.
-install.sh                          @AgriciDaniel
-install.ps1                         @AgriciDaniel
-.claude-plugin/plugin.json          @AgriciDaniel
-.claude-plugin/marketplace.json     @AgriciDaniel
-requirements.txt                    @AgriciDaniel
-pyproject.toml                      @AgriciDaniel
-CITATION.cff                        @AgriciDaniel
+# Release + distribution
+install-antigravity.sh                 @rstmcsoch
+install-antigravity.ps1                @rstmcsoch
+install.sh                             @rstmcsoch
+install.ps1                            @rstmcsoch
+requirements.txt                       @rstmcsoch
+pyproject.toml                         @rstmcsoch
+CITATION.cff                           @rstmcsoch
 
-# CI / governance.
-.github/                            @AgriciDaniel
-tests/test_manifest_consistency.py  @AgriciDaniel
+# CI / governance
+.github/                               @rstmcsoch

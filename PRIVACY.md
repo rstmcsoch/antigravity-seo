@@ -2,21 +2,22 @@
 
 ## Data Handling
 
-Claude SEO is a Claude Code skill that runs on your local machine. It has no telemetry and does not collect, store, or transmit any personal data to a vendor. Without any API key or extension, a full audit still makes network requests: it fetches the target URLs you point it at, downloads Common Crawl's public web-graph files for backlink metrics, and runs search checks through Claude Code's own WebSearch and WebFetch tools. Everything else listed below is contacted only when you configure it or ask for it.
+Antigravity SEO is an open-source plugin and skill suite for Google Antigravity and Gemini CLI that runs on your local machine (derived from [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo)). It has no telemetry and does not collect, store, or transmit any personal data to a vendor. Without any API key or extension, a full audit still makes network requests: it fetches the target URLs you point it at, downloads Common Crawl's public web-graph files for backlink metrics, and runs search checks through your host agent's search/browse tools (`google_search`, `google:browse`, or WebSearch/WebFetch on other harnesses). Everything else listed below is contacted only when you configure it or ask for it.
 
 ## What Stays Local
 
-- All SEO analysis runs in your Claude Code session
+- All SEO analysis scripts execute locally on your machine
 - HTML parsing, content analysis, and report generation happen locally
 - Generated reports (PDF, HTML, Excel) are saved to your local filesystem
+- Credentials and budgets live in `~/.config/antigravity-seo/` (or legacy `~/.config/claude-seo/`)
 - No telemetry, analytics, or usage tracking
 
 ## Core requests without keys or extensions
 
 | Script or tool | Service | Data Sent | When |
 |----------------|---------|-----------|------|
-| `commoncrawl_graph.py` | Common Crawl (`index.commoncrawl.org`, `data.commoncrawl.org`) | Nothing about your site: the public web-graph files are downloaded and filtered on your machine | Every full audit (the `seo-backlinks` agent always runs) and `/seo backlinks` |
-| WebSearch and WebFetch (Claude Code tools) | The search and fetch backend of your Claude Code session | Search queries built from the audited site's brand, topics and keywords, and the URLs fetched | Full audits (`seo-geo`, `seo-cluster`, `seo-sxo`) and commands that research the SERP |
+| `commoncrawl_graph.py` | Common Crawl (`index.commoncrawl.org`, `data.commoncrawl.org`) | Nothing about your site: the public web-graph files are downloaded and filtered on your machine | Every full audit (the `seo-backlinks` agent always runs) and `seo backlinks` |
+| Host search/browse tools (`google_search`, `google:browse`, WebSearch/WebFetch) | The search and fetch backend of your Antigravity / Gemini / host session | Search queries built from the audited site's brand, topics and keywords, and the URLs fetched | Full audits (`seo-geo`, `seo-cluster`, `seo-sxo`) and commands that research the SERP |
 | `keyword_discover.py --autocomplete` | `suggestqueries.google.com` and `ac.duckduckgo.com` | Up to 15 queries: seed keywords taken from the crawled site (or passed with `--seeds`) and question variants of them | Opt-in only. The flag is off by default, and the skills pass it only after you agree in the conversation |
 | `domain_history.py` | WHOIS: the system `whois` binary, or `whois.iana.org` and the registry's WHOIS server on port 43 | The domain name | Only when this script is run; no audit runs it by default |
 

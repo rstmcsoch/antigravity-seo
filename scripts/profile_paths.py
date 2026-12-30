@@ -23,12 +23,27 @@ import os
 import sys
 from pathlib import Path
 
-ENV_VAR = "CLAUDE_SEO_PROFILE_DIR"
-_NOT_ABSOLUTE = ENV_VAR + " must be an absolute path or start with ~/, got {raw!r}"
+ENV_VAR = "ANTIGRAVITY_SEO_PROFILE_DIR"
+LEGACY_ENV_VAR = "CLAUDE_SEO_PROFILE_DIR"
+_NOT_ABSOLUTE = "{env_var} must be an absolute path or start with ~/, got {raw!r}"
+
+
+def _active_env() -> tuple[str, str]:
+    primary = os.environ.get(ENV_VAR, "")
+    if primary:
+        return ENV_VAR, primary
+    legacy = os.environ.get(LEGACY_ENV_VAR, "")
+    if legacy:
+        return LEGACY_ENV_VAR, legacy
+    return ENV_VAR, ""
 
 
 def profile_dir() -> Path:
     """The configured profile directory, or the default one.
+
+    Prefers ANTIGRAVITY_SEO_PROFILE_DIR (then legacy CLAUDE_SEO_PROFILE_DIR).
+    When unset, defaults to ~/.config/antigravity-seo, falling back to an
+    existing ~/.config/claude-seo directory so upgrades keep credentials.
 
     Raises:
         ValueError: the value is relative (it would depend on the working
@@ -37,23 +52,28 @@ def profile_dir() -> Path:
             (such as a symlink loop), or is the filesystem root or the
             home directory.
     """
-    raw = os.environ.get(ENV_VAR, "")
+    active_var, raw = _active_env()
     if not raw:
-        return Path(os.path.expanduser("~")) / ".config" / "claude-seo"
+        home_config = Path(os.path.expanduser("~")) / ".config"
+        preferred = home_config / "antigravity-seo"
+        legacy = home_config / "claude-seo"
+        if not preferred.exists() and legacy.exists():
+            return legacy
+        return preferred
     if raw.startswith("~") and raw[1:2] not in ("", "/", "\\"):
-        raise ValueError(_NOT_ABSOLUTE.format(raw=raw))
+        raise ValueError(_NOT_ABSOLUTE.format(env_var=active_var, raw=raw))
     try:
         expanded = Path(raw).expanduser()
     except (RuntimeError, KeyError) as exc:
-        raise ValueError(_NOT_ABSOLUTE.format(raw=raw)) from exc
+        raise ValueError(_NOT_ABSOLUTE.format(env_var=active_var, raw=raw)) from exc
     if not expanded.is_absolute():
-        raise ValueError(_NOT_ABSOLUTE.format(raw=raw))
+        raise ValueError(_NOT_ABSOLUTE.format(env_var=active_var, raw=raw))
     try:
         candidate = expanded.resolve()
     except (OSError, RuntimeError) as exc:
-        raise ValueError(f"{ENV_VAR} cannot be resolved, got {raw!r}") from exc
+        raise ValueError(f"{active_var} cannot be resolved, got {raw!r}") from exc
     if candidate == Path(candidate.anchor).resolve() or _is_home(candidate, _resolved_home()):
-        raise ValueError(f"{ENV_VAR} must name a dedicated directory, not {raw!r}")
+        raise ValueError(f"{active_var} must name a dedicated directory, not {raw!r}")
     return candidate
 
 
@@ -67,7 +87,7 @@ def profile_dir_or_exit() -> Path:
     except ValueError as exc:
         print(f"Error: {exc}", file=sys.stderr)
         raise SystemExit(1) from exc
-    if os.environ.get(ENV_VAR):
+    if _active_env()[1]:
         _warn_if_in_git_work_tree(directory)
     return directory
 

@@ -1,18 +1,36 @@
 # Installation Guide
 
+> **Google Antigravity and Gemini CLI users:** see [ANTIGRAVITY-INSTALL.md](ANTIGRAVITY-INSTALL.md) for the native plugin installer (`./install-antigravity.sh`), workspace `.agents/` install, and `mcp_config.json` extension setup. The sections below retain the legacy Claude Code installation instructions for backward compatibility.
+
 ## Prerequisites
 
 - **Python 3.11 to 3.14** with pip. Python 3.10 reached end of life in October 2026, and 3.15 waits on the Google Ads client library
 - **Git** for cloning the repository
-- **Claude Code CLI** installed and configured
-- **Node.js** on your `PATH`. Every plugin hook in `hooks/hooks.json`, including the PreToolUse security and DataForSEO budget guard, is started through `node`; without it the hooks do not run, and under Claude Code tool calls go through unguarded (under GitHub Copilot CLI the guarded tool calls are denied instead). Any current Node.js release runs the hooks; extensions that install an MCP server or Unlighthouse require Node.js 22 or newer
+- **Google Antigravity** (App, IDE, `agy` CLI, or SDK) or **Gemini CLI** for the primary native target (or Claude Code CLI for the legacy layer)
+- **Node.js** on your `PATH` (Node.js 22+ for MCP extensions or Unlighthouse; also required by legacy Claude Code hooks in `hooks/hooks.json`)
 
 Optional:
-- **Playwright Chromium** - install.sh attempts this automatically; failure is non-fatal; needed only for SPA rendering and screenshots
+- **Playwright Chromium** - installers attempt this automatically; failure is non-fatal; needed only for SPA rendering and screenshots
 
 ## Quick Install
 
-### Plugin Install (Claude Code 1.0.33+)
+### Antigravity Global Plugin Install (Recommended)
+
+```bash
+git clone https://github.com/rstmcsoch/antigravity-seo.git
+cd antigravity-seo
+./install-antigravity.sh
+```
+
+Windows PowerShell:
+
+```powershell
+git clone https://github.com/rstmcsoch/antigravity-seo.git
+cd antigravity-seo
+.\install-antigravity.ps1
+```
+
+### Legacy Plugin Install (Claude Code 1.0.33+)
 
 The recommended path. Inside Claude Code:
 

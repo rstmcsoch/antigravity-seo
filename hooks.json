@@ -1,0 +1,30 @@
+{
+  "antigravity-seo-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "view_file|write_to_file|replace_file_content|grep_search|find_by_name|mcp__.*|posthog.*|dataforseo.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I ./hooks/antigravity-pretool.py || exit 0",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "antigravity-seo-schema-validator": {
+    "PostToolUse": [
+      {
+        "matcher": "write_to_file|replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I ./hooks/antigravity-posttool.py || exit 0",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

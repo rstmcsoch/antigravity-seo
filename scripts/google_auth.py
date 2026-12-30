@@ -161,7 +161,9 @@ def _get_windows_current_user_sid() -> Optional[str]:
     """Resolve the current Windows user SID via `whoami /user /fo csv /nh`."""
     if os.name != "nt":
         return None
-    env_sid = os.environ.get("CLAUDE_SEO_WIN_SID", "").strip()
+    env_sid = (
+        os.environ.get("ANTIGRAVITY_SEO_WIN_SID") or os.environ.get("CLAUDE_SEO_WIN_SID") or ""
+    ).strip()
     if env_sid and _WINDOWS_SID_RE.fullmatch(env_sid):
         return env_sid
     try:
@@ -342,9 +344,12 @@ def _load_gcloud_adc() -> Optional[dict]:
 
 
 def _prefers_gcloud() -> bool:
-    """CLAUDE_SEO_GOOGLE_AUTH=adc picks the gcloud sign-in even when a service
-    account is configured (which may not have access to every property)."""
-    return os.environ.get("CLAUDE_SEO_GOOGLE_AUTH", "").strip().lower() in ("adc", "gcloud")
+    """ANTIGRAVITY_SEO_GOOGLE_AUTH=adc (or legacy CLAUDE_SEO_GOOGLE_AUTH=adc)
+    picks the gcloud sign-in even when a service account is configured."""
+    raw = os.environ.get("ANTIGRAVITY_SEO_GOOGLE_AUTH") or os.environ.get(
+        "CLAUDE_SEO_GOOGLE_AUTH"
+    ) or ""
+    return raw.strip().lower() in ("adc", "gcloud")
 
 
 def get_gcloud_credentials(scopes: list):

@@ -79,7 +79,9 @@ def _get_windows_current_user_sid() -> Optional[str]:
     """Resolve the current Windows user SID via `whoami /user /fo csv /nh`."""
     if os.name != "nt":
         return None
-    env_sid = os.environ.get("CLAUDE_SEO_WIN_SID", "").strip()
+    env_sid = (
+        os.environ.get("ANTIGRAVITY_SEO_WIN_SID") or os.environ.get("CLAUDE_SEO_WIN_SID") or ""
+    ).strip()
     if env_sid and _WINDOWS_SID_RE.fullmatch(env_sid):
         return env_sid
     try:

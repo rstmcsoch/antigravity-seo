@@ -452,13 +452,15 @@ def _parse_local_target(entry: str) -> Optional[tuple[str, Optional[int]]]:
 
 
 def _local_targets() -> tuple[tuple[str, Optional[int]], ...]:
-    """The parsed contents of ``CLAUDE_SEO_LOCAL_TARGETS``.
+    """The parsed contents of ``ANTIGRAVITY_SEO_LOCAL_TARGETS`` (or legacy ``CLAUDE_SEO_LOCAL_TARGETS``).
 
     Read on every call rather than cached: the variable is operator
     configuration, and a cached empty tuple from import time would make the
     setting silently inert in a long-lived process.
     """
-    raw = os.environ.get(_LOCAL_TARGETS_ENV, "")
+    raw = os.environ.get("ANTIGRAVITY_SEO_LOCAL_TARGETS") or os.environ.get(
+        _LOCAL_TARGETS_ENV, ""
+    )
     if not raw.strip():
         return ()
     parsed = (_parse_local_target(part) for part in raw.split(","))
@@ -546,8 +548,10 @@ def _parse_trusted_proxy(entry: str) -> Optional[tuple[str, Optional[int]]]:
 
 
 def _trusted_proxies() -> tuple[tuple[str, Optional[int]], ...]:
-    """The parsed contents of ``CLAUDE_SEO_TRUSTED_PROXIES``, read on every call."""
-    raw = os.environ.get(_TRUSTED_PROXIES_ENV, "")
+    """The parsed contents of ``ANTIGRAVITY_SEO_TRUSTED_PROXIES`` (or legacy ``CLAUDE_SEO_TRUSTED_PROXIES``), read on every call."""
+    raw = os.environ.get("ANTIGRAVITY_SEO_TRUSTED_PROXIES") or os.environ.get(
+        _TRUSTED_PROXIES_ENV, ""
+    )
     if not raw.strip():
         return ()
     parsed = (_parse_trusted_proxy(part) for part in raw.split(","))

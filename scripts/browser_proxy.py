@@ -794,13 +794,18 @@ def _env_flag(name: str) -> bool:
 
 
 def chromium_sandbox_enabled() -> bool:
-    """False only when ``CLAUDE_SEO_CHROMIUM_NO_SANDBOX`` opts out."""
-    return not _env_flag(NO_SANDBOX_ENV)
+    """False only when ``ANTIGRAVITY_SEO_CHROMIUM_NO_SANDBOX`` (or legacy ``CLAUDE_SEO_CHROMIUM_NO_SANDBOX``) opts out."""
+    return not (
+        _env_flag("ANTIGRAVITY_SEO_CHROMIUM_NO_SANDBOX") or _env_flag(NO_SANDBOX_ENV)
+    )
 
 
 def chromium_sandbox_required() -> bool:
-    """True when ``CLAUDE_SEO_CHROMIUM_REQUIRE_SANDBOX`` forbids the fallback."""
-    return _env_flag(REQUIRE_SANDBOX_ENV)
+    """True when ``ANTIGRAVITY_SEO_CHROMIUM_REQUIRE_SANDBOX`` (or legacy ``CLAUDE_SEO_CHROMIUM_REQUIRE_SANDBOX``) forbids the fallback."""
+    return (
+        _env_flag("ANTIGRAVITY_SEO_CHROMIUM_REQUIRE_SANDBOX")
+        or _env_flag(REQUIRE_SANDBOX_ENV)
+    )
 
 
 def chromium_sandboxed(browser) -> Optional[bool]:  # type: ignore[no-untyped-def]

@@ -1,0 +1,45 @@
+name: Antigravity SEO
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  antigravity:
+    name: Antigravity layer check (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Check Antigravity generated target drift
+        run: python3 scripts/build_antigravity.py --check
+
+      - name: Validate plugin.json and hooks.json
+        run: |
+          python3 -c "import json; json.load(open('plugin.json')); json.load(open('hooks.json')); print('Manifests valid')"
+
+      - name: Syntax check Antigravity scripts and hook adapters
+        run: |
+          python3 -m py_compile scripts/build_antigravity.py scripts/install_antigravity_package.py scripts/install_antigravity_extension.py hooks/antigravity-pretool.py hooks/antigravity-posttool.py
+
+      - name: Run Antigravity and portability tests
+        run: |
+          pip install pytest==9.2.0
+          pytest tests/test_antigravity_port.py tests/test_portability.py tests/test_no_em_dash.py -v
