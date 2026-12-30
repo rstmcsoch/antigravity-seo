@@ -40,8 +40,8 @@ VENDOR_RE = re.compile(
 )
 
 # Paths scanned: everything that runs, installs or instructs an agent.
-SCANNED_DIRS = ("scripts", "extensions", "agents", "hooks", ".claude-plugin", ".codex-plugin", ".agents")
-SCANNED_FILES = ("install.sh", "install.ps1", "uninstall.sh", "uninstall.ps1")
+SCANNED_DIRS = ("scripts", "extensions", "agents", "hooks", ".antigravity-plugin")
+SCANNED_FILES = ("install-antigravity.sh", "install-antigravity.ps1")
 SCANNED_SUFFIXES = {".py", ".sh", ".ps1", ".js", ".json", ".md", ".toml", ".yml", ".yaml"}
 
 # Known neutral hits: (relative path, exact line content after strip).
@@ -126,7 +126,10 @@ REMOVED_LISTING_RE = re.compile(r"\b(proxlane|cloro|goanyapi|specstream|apify)\b
 
 
 def test_community_page_lists_no_paid_data_provider():
-    text = (REPO_ROOT / "docs" / "COMMUNITY-INTEGRATIONS.md").read_text(encoding="utf-8")
+    community = REPO_ROOT / "docs" / "COMMUNITY-INTEGRATIONS.md"
+    if not community.is_file():
+        pytest.skip("docs/COMMUNITY-INTEGRATIONS.md removed in pure Antigravity repo")
+    text = community.read_text(encoding="utf-8")
     assert "## Listed" in text and "## Getting listed" in text, "page headings changed"
     listed = text.split("## Listed", 1)[1].split("## Getting listed", 1)[0]
     if not APPROVED_COMMUNITY_LISTINGS:

@@ -5,7 +5,6 @@ model: inherit
 tools:
   - read_file
   - search_web
-  - run_command
   - send_message
 subagent: true
 mainAgent: false

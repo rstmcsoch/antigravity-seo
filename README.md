@@ -1,10 +1,10 @@
 <!--
   Antigravity SEO: free, open-source SEO audit plugin built natively for Google Antigravity and Gemini.
-  30 sub-skills, 20 subagent profiles, 74 Python scripts, native hooks, and 8 optional extensions. MIT licensed.
+  30 sub-skills, 20 subagent profiles, 71 Python scripts, native hooks, and 8 optional extensions. MIT licensed.
 -->
 
 <p align="center">
-  <img src="assets/readme/antigravity-seo-hero.svg" width="100%" alt="Antigravity SEO: Turn Google Antigravity into a full SEO team. 30 skills, 20 agents, 74 scripts." />
+  <img src="assets/readme/antigravity-seo-hero.svg" width="720" alt="Antigravity SEO: Turn Google Antigravity into a full SEO team. 30 skills, 20 agents, 74 scripts." />
 </p>
 
 <h3 align="center">Free, open-source SEO audits, AI search (GEO), and schema checks inside Google Antigravity.</h3>
@@ -49,7 +49,7 @@ No API keys required. No per-site limits. Everything stays local.
 ## Install in 30 seconds
 
 <p align="center">
-  <img src="assets/readme/cli-terminal.svg" width="100%" alt="Animated terminal showing install-antigravity.sh, doctor health check, and live SEO audit fan-out" />
+  <img src="assets/readme/cli-terminal.svg" width="560" alt="Animated terminal showing install-antigravity.sh, doctor health check, and live SEO audit fan-out" />
 </p>
 
 Requires **Google Antigravity** (App, IDE, `agy` CLI, or SDK) or **Gemini CLI**, **Git**, and **Python 3.11 to 3.14**.
@@ -79,7 +79,7 @@ cd antigravity-seo
 Everything is structured natively for **Google Antigravity** and **Gemini CLI**. No Claude Code or Codex plugin files remain.
 
 <p align="center">
-  <img src="assets/readme/architecture.svg" width="100%" alt="Antigravity SEO architecture: Surfaces, Plugin layer, 30 skills, 20 subagents, 74 scripts, local outputs, and optional MCP extensions" />
+  <img src="assets/readme/architecture.svg" width="560" alt="Antigravity SEO architecture: Surfaces, Plugin layer, 30 skills, 20 subagents, 74 scripts, local outputs, and optional MCP extensions" />
 </p>
 
 ---
@@ -87,7 +87,7 @@ Everything is structured natively for **Google Antigravity** and **Gemini CLI**.
 ## How an audit runs
 
 <p align="center">
-  <img src="assets/readme/workflow.svg" width="100%" alt="Animated 4-step SEO audit pipeline: Fetch and Render, Run Specialists, Score and Prioritize, Report and Track" />
+  <img src="assets/readme/workflow.svg" width="560" alt="Animated 4-step SEO audit pipeline: Fetch and Render, Run Specialists, Score and Prioritize, Report and Track" />
 </p>
 
 1. **Fetch once, reuse everywhere.** SSRF-safe Python scripts crawl the page and automatically switch to Playwright Chromium for React, Next.js, or Vue SPAs.
@@ -100,7 +100,7 @@ Everything is structured natively for **Google Antigravity** and **Gemini CLI**.
 ## 20 parallel subagents
 
 <p align="center">
-  <img src="assets/readme/agents-swarm.svg" width="100%" alt="Animated multi-agent swarm diagram showing 20 SEO specialist subagents orchestrated by Gemini" />
+  <img src="assets/readme/agents-swarm.svg" width="560" alt="Animated multi-agent swarm diagram showing 20 SEO specialist subagents orchestrated by Gemini" />
 </p>
 
 ## Powered by your Gemini model
@@ -108,7 +108,7 @@ Everything is structured natively for **Google Antigravity** and **Gemini CLI**.
 Every subagent uses `model: inherit` with zero hardcoded third-party model pins, so audits automatically run on whichever model is active in your Antigravity session.
 
 <p align="center">
-  <img src="assets/readme/gemini-models.svg" width="100%" alt="Gemini model inheritance diagram showing Neon, Helium, Carbon, Hydrogen, Argon, and Orchestrator" />
+  <img src="assets/readme/gemini-models.svg" width="560" alt="Gemini model inheritance diagram showing Neon, Helium, Carbon, Hydrogen, Argon, and Orchestrator" />
 </p>
 
 ---
@@ -116,7 +116,7 @@ Every subagent uses `model: inherit` with zero hardcoded third-party model pins,
 ## 30 SEO skills
 
 <p align="center">
-  <img src="assets/readme/skills-map.svg" width="100%" alt="Visual IDE tree map of all 30 SEO skills grouped into 6 modules" />
+  <img src="assets/readme/skills-map.svg" width="560" alt="Visual IDE tree map of all 30 SEO skills grouped into 6 modules" />
 </p>
 
 | Goal | Copy-paste prompt |
@@ -137,7 +137,7 @@ Every subagent uses `model: inherit` with zero hardcoded third-party model pins,
 Root `hooks.json` registers native Antigravity lifecycle hooks that guard credentials, budgets, network egress, and structured data automatically.
 
 <p align="center">
-  <img src="assets/readme/hooks-security.svg" width="100%" alt="Security and quality gate pipeline: PreToolUse guard, SSRF url_safety.py, and PostToolUse JSON-LD validator" />
+  <img src="assets/readme/hooks-security.svg" width="560" alt="Security and quality gate pipeline: PreToolUse guard, SSRF url_safety.py, and PostToolUse JSON-LD validator" />
 </p>
 
 ---
@@ -147,7 +147,7 @@ Root `hooks.json` registers native Antigravity lifecycle hooks that guard creden
 Core audits work out of the box with **zero API keys**. Connect optional extensions only when you want live external data from your own accounts (Node.js 22+ required for MCP servers):
 
 <p align="center">
-  <img src="assets/readme/extensions-hub.svg" width="100%" alt="Extensions hub diagram connecting 4 MCP servers, 2 REST APIs, and 2 CLIs into Antigravity SEO" />
+  <img src="assets/readme/extensions-hub.svg" width="560" alt="Extensions hub diagram connecting 4 MCP servers, 2 REST APIs, and 2 CLIs into Antigravity SEO" />
 </p>
 
 ```bash
@@ -208,10 +208,14 @@ pytest tests/test_antigravity_port.py tests/test_portability.py tests/test_no_em
 </details>
 
 <details>
-<summary><b>Lottie animation asset (for web & docs)</b></summary>
+<summary><b>Lottie animation asset (responsive web &amp; docs embed)</b></summary>
 <br />
 
-GitHub strips JavaScript/Lottie players inside Markdown, so all visuals above use native **SMIL-animated SVGs** that animate live on GitHub. A matching Lottie v5.7 JSON animation is also included at [`assets/readme/lottie/seo-audit-flow.json`](assets/readme/lottie/seo-audit-flow.json) for documentation sites or web apps using `lottie-web`.
+GitHub strips JavaScript/Lottie players inside Markdown, so all diagrams above use **mobile-first SMIL-animated SVGs** (`560px` wide with `15px-22px` typography) that animate live and stay readable on phones. A matching Lottie v5.7 JSON animation is included at [`assets/readme/lottie/seo-audit-flow.json`](assets/readme/lottie/seo-audit-flow.json) for docs or websites:
+
+```html
+<div id="seo-lottie" style="width:100%;max-width:240px;aspect-ratio:1/1;margin:auto"></div>
+```
 
 </details>
 
@@ -268,11 +272,11 @@ This repo is dedicated purely to **Google Antigravity** and **Gemini CLI**. Use 
 ## Credits & License
 
 <p align="center">
-  <img src="assets/antigravity-icon.svg" width="24" height="24" alt="Google Antigravity icon" />
-  &nbsp;&nbsp;
-  <img src="assets/gemini-icon.svg" width="24" height="24" alt="Google Gemini icon" />
-  &nbsp;&nbsp;
-  <img src="assets/gemini-cli-icon.svg" width="24" height="24" alt="Gemini CLI icon" />
+  <img src="assets/antigravity-icon.svg" width="36" height="36" alt="Google Antigravity icon" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="assets/gemini-icon.svg" width="36" height="36" alt="Google Gemini icon" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="assets/gemini-cli-icon.svg" width="36" height="36" alt="Gemini CLI icon" />
 </p>
 
 - **Upstream project:** [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) by [Agrici Daniel](https://agricidaniel.com/about) (MIT License)

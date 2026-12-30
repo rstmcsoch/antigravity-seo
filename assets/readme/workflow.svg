@@ -1,94 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 206" width="1200" height="206" role="img" aria-label="Animated 4-step SEO audit pipeline">
-  <defs>
-    <linearGradient id="wfBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0A0D12" />
-      <stop offset="100%" stop-color="#111824" />
-    </linearGradient>
-    <linearGradient id="wfLine" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#3186FF" />
-      <stop offset="33%" stop-color="#00B95C" />
-      <stop offset="66%" stop-color="#FBBC04" />
-      <stop offset="100%" stop-color="#FC413D" />
-    </linearGradient>
-    <pattern id="wfDots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="1" fill="#94A3B8" fill-opacity="0.10" />
-    </pattern>
-  </defs>
-
-  <rect width="1200" height="206" rx="18" fill="url(#wfBg)" stroke="#263042" stroke-width="1.5" />
-  <rect width="1200" height="206" rx="18" fill="url(#wfDots)" />
-
-  <!-- Subtle header strip -->
-  <text x="36" y="30" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="0.6">PIPELINE // SEO-AUDIT EXECUTION LOOP</text>
-  <g transform="translate(1078, 13)">
-    <circle cx="6" cy="11" r="4" fill="#00B95C">
-      <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite" />
-    </circle>
-    <text x="16" y="15" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">LIVE FLOW</text>
-  </g>
-
-  <!-- Animated dashed rail + traveling data packet -->
-  <path id="wfRail" d="M 164 114 L 1036 114" fill="none" stroke="url(#wfLine)" stroke-width="2.2" stroke-dasharray="8 6" opacity="0.8">
-    <animate attributeName="stroke-dashoffset" values="28;0" dur="1.2s" repeatCount="indefinite" />
-  </path>
-  <circle r="5.5" fill="#FFFFFF" opacity="0.95">
-    <animateMotion dur="3.8s" repeatCount="indefinite" path="M 164 114 L 1036 114" />
-    <animate attributeName="fill" values="#3186FF;#00B95C;#FBBC04;#FC413D;#3186FF" dur="3.8s" repeatCount="indefinite" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 534" width="560" height="534" role="img" aria-label="4-step animated SEO audit pipeline">
+  <rect width="560" height="534" rx="20" fill="#0A0D13" stroke="#263042" stroke-width="1.8" />
+  <text x="28" y="38" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="0.5">PIPELINE // 4-STEP AUDIT</text>
+  <circle cx="520" cy="32" r="5" fill="#00B95C">
+    <animate attributeName="opacity" values="1;0.25;1" dur="1.6s" repeatCount="indefinite" />
   </circle>
 
-  <!-- Step 1 -->
-  <g transform="translate(36, 48)">
-    <rect width="256" height="132" rx="14" fill="#131A27" stroke="#3186FF" stroke-opacity="0.65" stroke-width="1.5">
-      <animate attributeName="stroke-opacity" values="0.95;0.4;0.95" dur="3.8s" begin="0s" repeatCount="indefinite" />
-    </rect>
-    <circle cx="28" cy="30" r="13" fill="#3186FF" fill-opacity="0.2" stroke="#3186FF" />
-    <text x="28" y="34.5" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">1</text>
-    <text x="52" y="35" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700">Fetch &amp; Render</text>
-    <text x="18" y="68" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">SSRF-safe HTTP crawl with</text>
-    <text x="18" y="88" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">auto Playwright for SPAs.</text>
-    <rect x="18" y="100" width="176" height="20" rx="5" fill="#0B0F17" stroke="#223047" />
-    <text x="26" y="114" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">render_page.py --auto</text>
-  </g>
+  <line x1="69" y1="120" x2="69" y2="460" stroke="#334155" stroke-width="3" stroke-dasharray="6 6">
+    <animate attributeName="stroke-dashoffset" values="24;0" dur="1s" repeatCount="indefinite" />
+  </line>
+  <circle r="6" fill="#FFFFFF">
+    <animateMotion dur="4s" repeatCount="indefinite" path="M 69 104 L 69 458" />
+    <animate attributeName="fill" values="#3186FF;#00B95C;#FBBC04;#FC413D;#3186FF" dur="4s" repeatCount="indefinite" />
+  </circle>
 
-  <!-- Step 2 -->
-  <g transform="translate(326, 48)">
-    <rect width="256" height="132" rx="14" fill="#131A27" stroke="#00B95C" stroke-opacity="0.65" stroke-width="1.5">
-      <animate attributeName="stroke-opacity" values="0.4;0.95;0.4" dur="3.8s" begin="0.95s" repeatCount="indefinite" />
-    </rect>
-    <rect x="15" y="17" width="26" height="26" rx="13" fill="#00B95C" fill-opacity="0.16" stroke="#00B95C" />
-    <svg x="20" y="22" width="16" height="16" viewBox="0 0 296 298" fill="none"><mask id="wf_gem_a" width="296" height="298" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#3186FF" d="M141.201 4.886c2.282-6.17 11.042-6.071 13.184.148l5.985 17.37a184.004 184.004 0 0 0 111.257 113.049l19.304 6.997c6.143 2.227 6.156 10.91.02 13.155l-19.35 7.082a184.001 184.001 0 0 0-109.495 109.385l-7.573 20.629c-2.241 6.105-10.869 6.121-13.133.025l-7.908-21.296a184 184 0 0 0-109.02-108.658l-19.698-7.239c-6.102-2.243-6.118-10.867-.025-13.132l20.083-7.467A183.998 183.998 0 0 0 133.291 26.28l7.91-21.394Z"/></mask><g mask="url(#wf_gem_a)"><g filter="url(#wf_gem_b)"><ellipse cx="163" cy="149" fill="#3689FF" rx="196" ry="159"/></g><g filter="url(#wf_gem_c)"><ellipse cx="33.5" cy="142.5" fill="#F6C013" rx="68.5" ry="72.5"/></g><g filter="url(#wf_gem_d)"><ellipse cx="19.5" cy="148.5" fill="#F6C013" rx="68.5" ry="72.5"/></g><g filter="url(#wf_gem_e)"><path fill="#FA4340" d="M194 10.5C172 82.5 65.5 134.333 22.5 135L144-66l50 76.5Z"/></g><g filter="url(#wf_gem_f)"><path fill="#FA4340" d="M190.5-12.5C168.5 59.5 62 111.333 19 112L140.5-89l50 76.5Z"/></g><g filter="url(#wf_gem_g)"><path fill="#14BB69" d="M194.5 279.5C172.5 207.5 66 155.667 23 155l121.5 201 50-76.5Z"/></g><g filter="url(#wf_gem_h)"><path fill="#14BB69" d="M196.5 320.5C174.5 248.5 68 196.667 25 196l121.5 201 50-76.5Z"/></g></g><defs><filter id="wf_gem_b" width="464" height="390" x="-69" y="-46" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_69_17998" stdDeviation="18"/></filter><filter id="wf_gem_c" width="265" height="273" x="-99" y="6" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_69_17998" stdDeviation="32"/></filter><filter id="wf_gem_d" width="265" height="273" x="-113" y="12" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_69_17998" stdDeviation="32"/></filter><filter id="wf_gem_e" width="299.5" height="329" x="-41.5" y="-130" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_69_17998" stdDeviation="32"/></filter><filter id="wf_gem_f" width="299.5" height="329" x="-45" y="-153" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_69_17998" stdDeviation="32"/></filter><filter id="wf_gem_g" width="299.5" height="329" x="-41" y="91" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_69_17998" stdDeviation="32"/></filter><filter id="wf_gem_h" width="299.5" height="329" x="-39" y="132" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_69_17998" stdDeviation="32"/></filter></defs></svg>
-    <text x="52" y="35" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700">Run Specialists</text>
-    <text x="18" y="68" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">20 Gemini subagents audit</text>
-    <text x="18" y="88" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">in parallel (model: inherit).</text>
-    <rect x="18" y="100" width="188" height="20" rx="5" fill="#0B0F17" stroke="#1E3A2F" />
-    <text x="26" y="114" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">invoke_subagent(parallel)</text>
-  </g>
-
-  <!-- Step 3 -->
-  <g transform="translate(616, 48)">
-    <rect width="256" height="132" rx="14" fill="#131A27" stroke="#FBBC04" stroke-opacity="0.65" stroke-width="1.5">
-      <animate attributeName="stroke-opacity" values="0.4;0.95;0.4" dur="3.8s" begin="1.9s" repeatCount="indefinite" />
-    </rect>
-    <circle cx="28" cy="30" r="13" fill="#FBBC04" fill-opacity="0.2" stroke="#FBBC04" />
-    <text x="28" y="34.5" text-anchor="middle" fill="#FDE68A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">3</text>
-    <text x="52" y="35" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700">Score &amp; Prioritize</text>
-    <text x="18" y="68" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">Merges verified evidence</text>
-    <text x="18" y="88" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">into Critical to Low fixes.</text>
-    <rect x="18" y="100" width="174" height="20" rx="5" fill="#0B0F17" stroke="#3D3118" />
-    <text x="26" y="114" fill="#FBBF24" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">validate_audit_data.py</text>
-  </g>
-
-  <!-- Step 4 -->
-  <g transform="translate(906, 48)">
-    <rect width="258" height="132" rx="14" fill="#131A27" stroke="#FC413D" stroke-opacity="0.65" stroke-width="1.5">
-      <animate attributeName="stroke-opacity" values="0.4;0.95;0.4" dur="3.8s" begin="2.85s" repeatCount="indefinite" />
-    </rect>
-    <circle cx="28" cy="30" r="13" fill="#FC413D" fill-opacity="0.2" stroke="#FC413D" />
-    <text x="28" y="34.5" text-anchor="middle" fill="#FECACA" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">4</text>
-    <text x="52" y="35" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700">Report &amp; Track</text>
-    <text x="18" y="68" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">Exports HTML/PDF/XLSX &amp;</text>
-    <text x="18" y="88" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">watches deploys for drift.</text>
-    <rect x="18" y="100" width="192" height="20" rx="5" fill="#0B0F17" stroke="#422026" />
-    <text x="26" y="114" fill="#F87171" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">drift_baseline / compare</text>
-  </g>
+  <g transform="translate(28, 56)"><rect width="504" height="96" rx="16" fill="#121926" stroke="#3186FF" stroke-width="1.7"><animate attributeName="stroke-opacity" values="1;0.4;1" dur="4s" begin="0.0s" repeatCount="indefinite" /></rect><circle cx="41" cy="41" r="19" fill="#3186FF" fill-opacity="0.2" stroke="#3186FF" stroke-width="1.8" /><text x="41" y="47.5" text-anchor="middle" fill="#3186FF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="19" font-weight="800">1</text><text x="76" y="38" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="700">Fetch &amp; Render</text><text x="76" y="64" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16.5">SSRF-safe crawl + Playwright SPAs</text><text x="76" y="84" fill="#3186FF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5" font-weight="600">render_page.py</text></g><g transform="translate(28, 174)"><rect width="504" height="96" rx="16" fill="#121926" stroke="#00B95C" stroke-width="1.7"><animate attributeName="stroke-opacity" values="1;0.4;1" dur="4s" begin="1.0s" repeatCount="indefinite" /></rect><svg x="24" y="24" width="34" height="34" viewBox="0 0 296 298" fill="none"><mask id="wf_gem_a" width="296" height="298" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#3186FF" d="M141.201 4.886c2.282-6.17 11.042-6.071 13.184.148l5.985 17.37a184.004 184.004 0 0 0 111.257 113.049l19.304 6.997c6.143 2.227 6.156 10.91.02 13.155l-19.35 7.082a184.001 184.001 0 0 0-109.495 109.385l-7.573 20.629c-2.241 6.105-10.869 6.121-13.133.025l-7.908-21.296a184 184 0 0 0-109.02-108.658l-19.698-7.239c-6.102-2.243-6.118-10.867-.025-13.132l20.083-7.467A183.998 183.998 0 0 0 133.291 26.28l7.91-21.394Z"/></mask><g mask="url(#wf_gem_a)"><g filter="url(#wf_gem_b)"><ellipse cx="163" cy="149" fill="#3689FF" rx="196" ry="159"/></g><g filter="url(#wf_gem_c)"><ellipse cx="33.5" cy="142.5" fill="#F6C013" rx="68.5" ry="72.5"/></g><g filter="url(#wf_gem_d)"><ellipse cx="19.5" cy="148.5" fill="#F6C013" rx="68.5" ry="72.5"/></g><g filter="url(#wf_gem_e)"><path fill="#FA4340" d="M194 10.5C172 82.5 65.5 134.333 22.5 135L144-66l50 76.5Z"/></g><g filter="url(#wf_gem_f)"><path fill="#FA4340" d="M190.5-12.5C168.5 59.5 62 111.333 19 112L140.5-89l50 76.5Z"/></g><g filter="url(#wf_gem_g)"><path fill="#14BB69" d="M194.5 279.5C172.5 207.5 66 155.667 23 155l121.5 201 50-76.5Z"/></g><g filter="url(#wf_gem_h)"><path fill="#14BB69" d="M196.5 320.5C174.5 248.5 68 196.667 25 196l121.5 201 50-76.5Z"/></g></g><defs><filter id="wf_gem_b" width="464" height="390" x="-69" y="-46" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_69_17998" stdDeviation="18"/></filter><filter id="wf_gem_c" width="265" height="273" x="-99" y="6" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_69_17998" stdDeviation="32"/></filter><filter id="wf_gem_d" width="265" height="273" x="-113" y="12" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_69_17998" stdDeviation="32"/></filter><filter id="wf_gem_e" width="299.5" height="329" x="-41.5" y="-130" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_69_17998" stdDeviation="32"/></filter><filter id="wf_gem_f" width="299.5" height="329" x="-45" y="-153" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_69_17998" stdDeviation="32"/></filter><filter id="wf_gem_g" width="299.5" height="329" x="-41" y="91" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_69_17998" stdDeviation="32"/></filter><filter id="wf_gem_h" width="299.5" height="329" x="-39" y="132" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_69_17998" stdDeviation="32"/></filter></defs></svg><text x="76" y="38" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="700">Run 20 Specialists</text><text x="76" y="64" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16.5">Parallel Gemini subagents (inherit)</text><text x="76" y="84" fill="#00B95C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5" font-weight="600">invoke_subagent</text></g><g transform="translate(28, 292)"><rect width="504" height="96" rx="16" fill="#121926" stroke="#FBBC04" stroke-width="1.7"><animate attributeName="stroke-opacity" values="1;0.4;1" dur="4s" begin="2.0s" repeatCount="indefinite" /></rect><circle cx="41" cy="41" r="19" fill="#FBBC04" fill-opacity="0.2" stroke="#FBBC04" stroke-width="1.8" /><text x="41" y="47.5" text-anchor="middle" fill="#FBBC04" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="19" font-weight="800">3</text><text x="76" y="38" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="700">Score &amp; Prioritize</text><text x="76" y="64" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16.5">Rank Critical to Low fixes</text><text x="76" y="84" fill="#FBBC04" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5" font-weight="600">validate_audit_data.py</text></g><g transform="translate(28, 410)"><rect width="504" height="96" rx="16" fill="#121926" stroke="#FC413D" stroke-width="1.7"><animate attributeName="stroke-opacity" values="1;0.4;1" dur="4s" begin="3.0s" repeatCount="indefinite" /></rect><circle cx="41" cy="41" r="19" fill="#FC413D" fill-opacity="0.2" stroke="#FC413D" stroke-width="1.8" /><text x="41" y="47.5" text-anchor="middle" fill="#FC413D" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="19" font-weight="800">4</text><text x="76" y="38" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="700">Report &amp; Track</text><text x="76" y="64" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16.5">Export reports + drift diffs</text><text x="76" y="84" fill="#FC413D" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5" font-weight="600">drift_compare.py</text></g>
 </svg>

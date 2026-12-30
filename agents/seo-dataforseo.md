@@ -5,7 +5,6 @@ model: inherit
 tools:
   - read_file
   - write_file
-  - run_command
   - call_mcp_tool
   - send_message
 subagent: true

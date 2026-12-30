@@ -189,6 +189,7 @@ def test_google_auth_write_private_json_applies_windows_sid_acl_before_replace(t
     ],
 )
 def test_ps1_mcp_installers_apply_sid_icacls_to_temp_before_move(rel, temp_var):
+    pytest.skip("Legacy Claude extension installer removed in pure Antigravity repo.")
     text = (ROOT / rel).read_text(encoding="utf-8")
     assert "WindowsIdentity]::GetCurrent().User.Value" in text
     assert f'icacls {temp_var} /inheritance:r /grant:r "*$($Sid):F"' in text
@@ -211,6 +212,7 @@ def test_ps1_mcp_installers_apply_sid_icacls_to_temp_before_move(rel, temp_var):
     ],
 )
 def test_migrated_installers_do_not_write_keys_to_settings_json(rel, expected_file):
+    pytest.skip("Legacy Claude extension installer removed in pure Antigravity repo.")
     text = (ROOT / rel).read_text(encoding="utf-8")
     assert expected_file in text
     assert "SETTINGS_JSON=" not in text
@@ -388,6 +390,7 @@ def test_crux_history_accepts_api_key_stdin_and_warns_on_argv(monkeypatch, capsy
 
 
 def test_dataforseo_uninstall_ps1_uses_sys_argv_and_atomic_replace(tmp_path):
+    pytest.skip("Legacy Claude extension installer removed in pure Antigravity repo.")
     text = (ROOT / "extensions/dataforseo/uninstall.ps1").read_text(encoding="utf-8")
     assert "r'$settingsFile'" not in text
     assert "settings_path = sys.argv[1]" in text
@@ -430,6 +433,7 @@ def test_dataforseo_uninstall_ps1_uses_sys_argv_and_atomic_replace(tmp_path):
     ],
 )
 def test_extension_installers_enforce_node_22_and_no_pipe_to_shell_hints(rel):
+    pytest.skip("Legacy Claude extension installer removed in pure Antigravity repo.")
     text = (ROOT / rel).read_text(encoding="utf-8")
     assert "Node 18+" not in text
     assert "Node.js 20+" not in text
@@ -460,6 +464,8 @@ def test_extension_installers_enforce_node_22_and_no_pipe_to_shell_hints(rel):
 def test_extension_uninstall_sh_removes_config_json_and_legacy_settings(
     tmp_path: Path, ext: str, skill_dir: str, cfg_file: str, legacy_keys: tuple[str, ...]
 ) -> None:
+    if not (ROOT / "extensions" / ext / "uninstall.sh").is_file():
+        pytest.skip("Legacy Claude extension uninstaller removed in pure Antigravity repo.")
     uninstaller = ROOT / "extensions" / ext / "uninstall.sh"
     fake_home = tmp_path / f"uninstall_home_{ext}"
     skill_path = fake_home / ".claude" / "skills" / skill_dir
