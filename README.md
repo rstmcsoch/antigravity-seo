@@ -12,8 +12,9 @@
 <p align="center">
   <a href="https://github.com/rstmcsoch/antigravity-seo/actions/workflows/antigravity.yml"><img src="https://github.com/rstmcsoch/antigravity-seo/actions/workflows/antigravity.yml/badge.svg" alt="Antigravity CI" /></a>
   <img src="https://img.shields.io/badge/Google%20Antigravity-Native%20Plugin-3186FF" alt="Google Antigravity Native Plugin" />
-  <img src="https://img.shields.io/badge/Python-3.11--3.14-00B95C" alt="Python 3.11 to 3.14" />
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-FBBC04.svg" alt="License: MIT" /></a>
+  <img src="https://img.shields.io/badge/Gemini-model%3A%20inherit-00B95C" alt="Gemini model inherit" />
+  <img src="https://img.shields.io/badge/Python-3.11--3.14-FBBC04" alt="Python 3.11 to 3.14" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-FC413D.svg" alt="License: MIT" /></a>
 </p>
 
 <p align="center">
@@ -28,29 +29,28 @@
 
 <p align="center">
   <a href="#install-in-30-seconds">Install</a> ·
-  <a href="#what-it-checks">What It Checks</a> ·
-  <a href="#how-it-works">How It Works</a> ·
-  <a href="#prompts-to-try">Prompts</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#how-an-audit-runs">Pipeline</a> ·
+  <a href="#20-parallel-subagents">Subagents</a> ·
+  <a href="#30-seo-skills">Skills</a> ·
+  <a href="#security-and-hooks">Hooks</a> ·
   <a href="#extensions">Extensions</a> ·
   <a href="#faq">FAQ</a>
 </p>
 
 ---
 
-Give Antigravity any URL. It crawls the site, renders JavaScript pages when needed, fans out up to **20 specialist SEO agents** on your active Gemini model, and hands back a clear fix plan ranked from **Critical** to **Low**.
+Give Antigravity any URL. It crawls the site, renders JavaScript pages when needed, fans out up to **20 specialist SEO agents** on your active **Gemini** model, and hands back a clear fix plan ranked from **Critical** to **Low**.
 
 No API keys required. No per-site limits. Everything stays local.
-
-| | |
-|---|---|
-| **Find what is actually broken** | Crawlability, indexing, sitemaps, robots.txt, redirects, TLS, security headers, and Core Web Vitals (**LCP**, **INP**, **CLS**). |
-| **Rank in AI search too** | Check if Google AI Overviews, ChatGPT, and Perplexity can crawl and cite your pages, plus `llms.txt`, WebMCP, and agent readiness. |
-| **Fix content & schema fast** | Audit E-E-A-T, thin pages, templated titles, cross-page fact contradictions, and generate valid Schema.org JSON-LD. |
-| **Built for Antigravity** | Ships `.antigravity-plugin/`, root `plugin.json`, `hooks.json`, `GEMINI.md`, and `.agents/`. Zero Claude Code or Codex clutter. |
 
 ---
 
 ## Install in 30 seconds
+
+<p align="center">
+  <img src="assets/readme/cli-terminal.svg" width="100%" alt="Animated terminal showing install-antigravity.sh, doctor health check, and live SEO audit fan-out" />
+</p>
 
 Requires **Google Antigravity** (App, IDE, `agy` CLI, or SDK) or **Gemini CLI**, **Git**, and **Python 3.11 to 3.14**.
 
@@ -70,50 +70,54 @@ cd antigravity-seo
 .\install-antigravity.ps1
 ```
 
-> **Tip:** Add `--skip-browser` for a fast install without Playwright Chromium (raw HTML audits still work), or `--workspace /path/to/repo` to drop `.agents/` into a single project.
-
-Check that everything is healthy anytime:
-
-```bash
-./scripts/antigravity-seo doctor
-```
+> **Tip:** Add `--skip-browser` for a fast install without Playwright Chromium, or `--workspace /path/to/repo` to drop `.agents/` into a single project.
 
 ---
 
-## What it checks
+## Architecture
 
-| Category | What you get |
-|---|---|
-| **Technical SEO** | Crawlability, canonicals, status codes, redirect chains, robots.txt, sitemaps, HTTPS/headers, and SPA rendering |
-| **Speed & Core Web Vitals** | **LCP**, **INP**, **CLS** analysis (INP replaced FID in 2024), preload checks, and optional PageSpeed/CrUX field data |
-| **Content & E-E-A-T** | Experience/trust signals, readability, thin content, templated metadata, content briefs, and fact consistency |
-| **Structured Data** | Schema.org detection, retired-type warnings, JSON-LD generation, and automatic post-edit validation |
-| **AI Search (GEO) & Agents** | Citation readiness, AI crawler access, brand entity signals, `llms.txt`, WebMCP, and Lighthouse Agentic Browsing |
-| **Local, Store & Global** | Google Business Profile signals, geo-grids, product/merchant schema, and hreflang/i18n parity |
-| **Growth & Monitoring** | Backlinks (Bing + Common Crawl), semantic keyword clustering, SXO, competitor pages, and SEO drift tracking |
-
----
-
-## How it works
+Everything is structured natively for **Google Antigravity** and **Gemini CLI**. No Claude Code or Codex plugin files remain.
 
 <p align="center">
-  <img src="assets/readme/workflow.svg" width="100%" alt="4-step workflow: Fetch and Render, Run Specialists, Score and Prioritize, Report and Track" />
+  <img src="assets/readme/architecture.svg" width="100%" alt="Antigravity SEO architecture: Surfaces, Plugin layer, 30 skills, 20 subagents, 71 scripts, local outputs, and optional MCP extensions" />
 </p>
-
-1. **Fetch once, reuse everywhere.** Pages are fetched through SSRF-safe Python scripts (`url_safety.py`), automatically switching to headless Chromium for React, Next.js, or Vue SPAs.
-2. **Parallel specialists.** Independent agents from `.agents/subagents/` run together with `model: inherit`, so they automatically use whichever Gemini/Antigravity model you pick.
-3. **Evidence first.** Findings are merged into a scored report and prioritized action plan, with optional HTML, PDF, and XLSX exports.
-4. **Track regressions.** Save a baseline before shipping and diff after deployment with `drift_baseline.py` and `drift_compare.py`.
 
 ---
 
-## Prompts to try
+## How an audit runs
 
-Once installed, just ask Antigravity in plain English:
+<p align="center">
+  <img src="assets/readme/workflow.svg" width="100%" alt="Animated 4-step SEO audit pipeline: Fetch and Render, Run Specialists, Score and Prioritize, Report and Track" />
+</p>
 
-```text
-Run a full SEO audit of https://example.com
-```
+1. **Fetch once, reuse everywhere.** SSRF-safe Python scripts crawl the page and automatically switch to Playwright Chromium for React, Next.js, or Vue SPAs.
+2. **Parallel specialists.** Independent subagents launch together via `invoke_subagent` and share cached `raw/` artifacts instead of re-fetching.
+3. **Evidence first.** Verified findings are merged into a scored report and prioritized fix plan (HTML, PDF, or XLSX).
+4. **Track regressions.** Snapshot baselines before shipping and diff after deploy with `drift_baseline.py` and `drift_compare.py`.
+
+---
+
+## 20 parallel subagents
+
+<p align="center">
+  <img src="assets/readme/agents-swarm.svg" width="100%" alt="Animated multi-agent swarm diagram showing 20 SEO specialist subagents orchestrated by Gemini" />
+</p>
+
+## Powered by your Gemini model
+
+Every subagent uses `model: inherit` with zero hardcoded third-party model pins, so audits automatically run on whichever model is active in your Antigravity session.
+
+<p align="center">
+  <img src="assets/readme/gemini-models.svg" width="100%" alt="Gemini model inheritance diagram showing Neon, Helium, Carbon, Hydrogen, Argon, and Orchestrator" />
+</p>
+
+---
+
+## 30 SEO skills
+
+<p align="center">
+  <img src="assets/readme/skills-map.svg" width="100%" alt="Visual IDE tree map of all 30 SEO skills grouped into 6 modules" />
+</p>
 
 | Goal | Copy-paste prompt |
 |---|---|
@@ -128,33 +132,23 @@ Run a full SEO audit of https://example.com
 
 ---
 
-## Inside the box
+## Security and hooks
 
-| Component | Count | Where it lives |
-|---|---:|---|
-| Antigravity plugin manifests | 1 | `.antigravity-plugin/`, `plugin.json` |
-| SEO skills | 30 | `skills/`, `.agents/skills/` |
-| Specialist subagents (`model: inherit`) | 20 | `agents/`, `.agents/subagents/` |
-| Python audit scripts | 71 | `scripts/` |
-| Native lifecycle hooks | 2 | `hooks.json`, `hooks/antigravity-*.py` |
-| Optional extensions | 8 | `extensions/` |
+Root `hooks.json` registers native Antigravity lifecycle hooks that guard credentials, budgets, network egress, and structured data automatically.
+
+<p align="center">
+  <img src="assets/readme/hooks-security.svg" width="100%" alt="Security and quality gate pipeline: PreToolUse guard, SSRF url_safety.py, and PostToolUse JSON-LD validator" />
+</p>
 
 ---
 
 ## Extensions
 
-Everything works out of the box with **zero API keys**. Connect optional extensions only when you want extra live data from your own accounts (Node.js 22+ required for MCP extensions):
+Core audits work out of the box with **zero API keys**. Connect optional extensions only when you want live external data from your own accounts (Node.js 22+ required for MCP servers):
 
-| Extension | Type | What it adds |
-|---|---|---|
-| **DataForSEO** | MCP | Live SERP, keyword volume, backlink, and AI visibility data |
-| **Firecrawl** | MCP | Deep crawling for JavaScript-heavy sites |
-| **Banana** | MCP | AI image generation (Gemini) for OG previews and hero images |
-| **PostHog** | MCP | Organic traffic and landing-page analytics (read-only guarded) |
-| **Bing Webmaster** | API | Bing search data and instant IndexNow submissions |
-| **Matomo** | API | Self-hosted Matomo Reporting API traffic data |
-| **Shopify** | CLI | Signed, sitemap-complete crawl of a Shopify store you own |
-| **Unlighthouse** | CLI | Multi-page Lighthouse audits across your site |
+<p align="center">
+  <img src="assets/readme/extensions-hub.svg" width="100%" alt="Extensions hub diagram connecting 4 MCP servers, 2 REST APIs, and 2 CLIs into Antigravity SEO" />
+</p>
 
 ```bash
 ./extensions/install-antigravity.sh --list
@@ -162,17 +156,18 @@ Everything works out of the box with **zero API keys**. Connect optional extensi
 ./extensions/install-antigravity.sh dataforseo
 ```
 
-Config entries are written safely to Antigravity's `mcp_config.json` with automatic `.bak` backups. See [docs/ANTIGRAVITY-MCP.md](docs/ANTIGRAVITY-MCP.md).
+Entries merge safely into Antigravity's `mcp_config.json` with automatic `.bak` backups. See [docs/ANTIGRAVITY-MCP.md](docs/ANTIGRAVITY-MCP.md).
 
 ---
 
-## Deep dive
+## More technical details
 
 <details>
 <summary><b>Run scripts directly from your terminal</b></summary>
 <br />
 
 ```bash
+./scripts/antigravity-seo doctor
 ./scripts/antigravity-seo run fetch_page.py https://example.com
 ./scripts/antigravity-seo run parse_html.py --url https://example.com
 ./scripts/antigravity-seo run page_checks.py --url https://example.com
@@ -182,20 +177,15 @@ Config entries are written safely to Antigravity's `mcp_config.json` with automa
 ./scripts/antigravity-seo run drift_baseline.py https://example.com
 ```
 
-On Windows PowerShell, use `.\scripts\antigravity-seo.ps1` instead. See [docs/COMMANDS.md](docs/COMMANDS.md) for every command.
+On Windows PowerShell, use `.\scripts\antigravity-seo.ps1` instead. Full list: [docs/COMMANDS.md](docs/COMMANDS.md).
 
 </details>
 
 <details>
-<summary><b>Safety hooks & environment variables</b></summary>
+<summary><b>Environment variables</b></summary>
 <br />
 
-Root `hooks.json` enables two native Antigravity hooks automatically:
-
-- **PreToolUse (`hooks/antigravity-pretool.py`)**: blocks direct reads/edits of credential stores (`~/.config/antigravity-seo/`, legacy `~/.config/claude-seo/`, `.shopify-env`), prompts before touching `~/.gemini/config/mcp_config.json`, enforces read-only PostHog queries, and checks DataForSEO budget limits.
-- **PostToolUse (`hooks/antigravity-posttool.py`)**: validates JSON-LD Schema.org blocks whenever you edit HTML, JSX, TSX, Vue, Svelte, Astro, JSON-LD, or PHP files.
-
-Common overrides (`CLAUDE_SEO_*` names still work as legacy fallbacks):
+Legacy `CLAUDE_SEO_*` variable names still work as fallbacks:
 
 - `ANTIGRAVITY_SEO_PYTHON`: force a specific Python 3.11 to 3.14 interpreter
 - `ANTIGRAVITY_SEO_PROFILE_DIR`: isolate credentials per client/project
@@ -206,7 +196,7 @@ Common overrides (`CLAUDE_SEO_*` names still work as legacy fallbacks):
 </details>
 
 <details>
-<summary><b>Verify the repository locally</b></summary>
+<summary><b>Verify repository & assets</b></summary>
 <br />
 
 ```bash
@@ -218,6 +208,14 @@ pytest tests/test_antigravity_port.py tests/test_portability.py tests/test_no_em
 </details>
 
 <details>
+<summary><b>Lottie animation asset (for web & docs)</b></summary>
+<br />
+
+GitHub strips JavaScript/Lottie players inside Markdown, so all visuals above use native **SMIL-animated SVGs** that animate live on GitHub. A matching Lottie v5.7 JSON animation is also included at [`assets/readme/lottie/seo-audit-flow.json`](assets/readme/lottie/seo-audit-flow.json) for documentation sites or web apps using `lottie-web`.
+
+</details>
+
+<details>
 <summary><b>Uninstall</b></summary>
 <br />
 
@@ -225,7 +223,7 @@ pytest tests/test_antigravity_port.py tests/test_portability.py tests/test_no_em
 ./install-antigravity.sh --uninstall
 ```
 
-Your credentials in `~/.config/antigravity-seo/` and caches in `~/.cache/antigravity-seo/` are preserved unless you delete them manually.
+Credentials (`~/.config/antigravity-seo/`) and caches (`~/.cache/antigravity-seo/`) stay intact unless you delete them manually.
 
 </details>
 
@@ -237,15 +235,7 @@ Your credentials in `~/.config/antigravity-seo/` and caches in `~/.cache/antigra
 <summary><b>Do I need any API keys?</b></summary>
 <br />
 
-No. Everything runs without keys. Free Google APIs (Search Console, PageSpeed Insights, CrUX, GA4) and optional extensions can be connected later if you want real field data.
-
-</details>
-
-<details>
-<summary><b>Which AI models does it use?</b></summary>
-<br />
-
-All 20 subagent profiles use `model: inherit`, so they run on whichever model your Antigravity session uses (Gemini Neon, Helium, Carbon, Hydrogen, Argon, or Orchestrator).
+No. Everything runs without keys. Connect free Google APIs (Search Console, PageSpeed Insights, CrUX, GA4) or optional extensions only when you want field or live SERP data.
 
 </details>
 
@@ -253,7 +243,7 @@ All 20 subagent profiles use `model: inherit`, so they run on whichever model yo
 <summary><b>Does it handle React, Next.js, or Vue SPAs?</b></summary>
 <br />
 
-Yes. When a page needs JavaScript to render content, the runtime automatically opens it in headless Playwright Chromium.
+Yes. When a page requires JavaScript to render, the runtime automatically opens it in headless Playwright Chromium.
 
 </details>
 
@@ -277,9 +267,17 @@ This repo is dedicated purely to **Google Antigravity** and **Gemini CLI**. Use 
 
 ## Credits & License
 
+<p align="center">
+  <img src="assets/antigravity-icon.svg" width="24" height="24" alt="Google Antigravity icon" />
+  &nbsp;&nbsp;
+  <img src="assets/gemini-icon.svg" width="24" height="24" alt="Google Gemini icon" />
+  &nbsp;&nbsp;
+  <img src="assets/gemini-cli-icon.svg" width="24" height="24" alt="Gemini CLI icon" />
+</p>
+
 - **Upstream project:** [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) by [Agrici Daniel](https://agricidaniel.com/about) (MIT License)
 - **Port architecture inspiration:** [MADEVAL/opencode-seo](https://github.com/MADEVAL/opencode-seo)
-- **Google Antigravity icon:** official symbol from [antigravity.google/press](https://antigravity.google/press/)
+- **Icons:** Google Antigravity symbol from [antigravity.google/press](https://antigravity.google/press/); Gemini and Gemini CLI icons via [theSVG](https://thesvg.org)
 - **Antigravity SEO fork:** maintained by [@rstmcsoch](https://github.com/rstmcsoch) · MIT License ([LICENSE](LICENSE))
 
 [Install Guide](docs/ANTIGRAVITY-INSTALL.md) · [MCP Guide](docs/ANTIGRAVITY-MCP.md) · [Commands](docs/COMMANDS.md) · [Architecture](docs/ARCHITECTURE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Security](SECURITY.md) · [Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md)
