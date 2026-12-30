@@ -259,5 +259,5 @@ and `invoke_subagent` for parallel specialist audits.
 - Wait reactively for subagent completion notifications (never poll in a loop).
 - If subagent tools are unavailable (for example in single-agent Gemini CLI
   sessions), execute each specialist section inline in order.
-- Specialist profiles are generated under `.agents/subagents/` (or `subagents/`
+- Specialist profiles are generated under `.agents/agents/` (or `agents/`
   in an installed plugin).
