@@ -7,7 +7,14 @@ description: >
   keyword opportunity table, PAA/question queries, competitor snapshot, and
   content gap matrix within a bounded WebSearch budget.
 model: inherit
-tools: run_command, google_search, google:browse, view_file, write_to_file, find_by_name, grep_search
+tools:
+  - run_command
+  - search_web
+  - read_file
+  - write_file
+  - send_message
+subagent: true
+mainAgent: false
 ---
 
 <!-- Original concept: Lutfiya Miller, Semantic Cluster Engine (Pro Hub Challenge) -->
